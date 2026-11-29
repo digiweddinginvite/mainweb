@@ -321,7 +321,7 @@ body.intro-locked {
 }
 
 /* =====================================
-   TOP BLESSING — VINAYAKA + SUBHAMASTU + SS LOGO
+   TOP BLESSING — VINAYAKA + SUBHAMASTU
 ===================================== */
 
 .intro-blessing {
@@ -365,12 +365,6 @@ body.intro-locked {
     margin: 1px 0;
     line-height: 1.2;
     text-shadow: 0 1px 12px rgba(255, 255, 255, 0.9);
-}
-
-.intro-ss-logo {
-    width: clamp(46px, 8vh, 82px);
-    height: auto;
-    filter: drop-shadow(0 3px 12px rgba(255, 255, 255, 0.85));
 }
 
 /* =====================================
@@ -422,7 +416,7 @@ body.intro-locked {
 .intro-names-kicker {
     font-family: 'Cormorant Garamond', serif;
     font-style: italic;
-    font-size: clamp(11px, 1.6vw, 15px);
+    font-size: clamp(18px, 1.6vw, 15px);
     letter-spacing: 5px;
     text-transform: uppercase;
     color: #7d6349;
@@ -526,7 +520,7 @@ body.intro-locked {
 .intro-eyebrow {
     font-family: 'Cormorant Garamond', serif;
     font-style: italic;
-    font-size: clamp(11px, 1.8vw, 16px);
+    font-size: clamp(19px, 1.8vw, 16px);
     letter-spacing: 5px;
     text-transform: uppercase;
     color: #7d6349;
@@ -1023,7 +1017,7 @@ body:not(.intro-locked) .scroll-indicator {
 
 .invite-intro {
     font-family: 'Cormorant Garamond', serif;
-    font-size: clamp(11px, 2.8vw, 15px);
+    font-size: clamp(13px, 3vw, 17px);
     line-height: 1.35;
     letter-spacing: 0.7px;
     color: #655b43;
@@ -1033,7 +1027,7 @@ body:not(.intro-locked) .scroll-indicator {
 .details-heading {
     font-family: 'Playfair Display', serif;
     color: #794a34;
-    font-size: clamp(16px, 4.3vw, 23px);
+    font-size: clamp(20px, 4.5vw, 28px);
     line-height: 1.2;
     margin: 5px 0;
     font-weight: 600;
@@ -1041,7 +1035,7 @@ body:not(.intro-locked) .scroll-indicator {
 
 .children-text {
     font-family: 'Cormorant Garamond', serif;
-    font-size: clamp(11px, 2.8vw, 15px);
+    font-size: clamp(13px, 3vw, 17px);
     letter-spacing: 1px;
     margin: 0;
 }
@@ -1049,8 +1043,8 @@ body:not(.intro-locked) .scroll-indicator {
 .children-names {
     font-family: 'Cormorant Garamond', serif;
     color: #955b40;
-    font-size: clamp(16px, 4.2vw, 23px);
-    line-height: 1.2;
+    font-size: clamp(20px, 4.5vw, 28px);
+    line-height: 1.35;
     letter-spacing: 1px;
     font-weight: 700;
     margin: 2px 0 5px;
@@ -1058,7 +1052,7 @@ body:not(.intro-locked) .scroll-indicator {
 
 .details-date {
     font-family: 'Cormorant Garamond', serif;
-    font-size: clamp(16px, 4vw, 22px);
+    font-size: clamp(18px, 4.2vw, 26px);
     color: #86533c;
     letter-spacing: 1.5px;
     font-weight: 600;
@@ -1066,7 +1060,7 @@ body:not(.intro-locked) .scroll-indicator {
 }
 
 .details-time {
-    font-size: clamp(12px, 3.3vw, 17px);
+    font-size: clamp(14px, 3.5vw, 20px);
     letter-spacing: 3px;
     font-weight: 600;
     color: #754c37;
@@ -1099,7 +1093,7 @@ body:not(.intro-locked) .scroll-indicator {
 
 .warm-regards {
     font-family: 'Cormorant Garamond', serif;
-    font-size: clamp(12px, 3vw, 16px);
+    font-size: clamp(14px, 3.2vw, 18px);
     letter-spacing: 1.5px;
     color: #71543d;
     font-weight: 600;
@@ -1109,7 +1103,7 @@ body:not(.intro-locked) .scroll-indicator {
 .parents-names {
     font-family: 'Cormorant Garamond', serif;
     color: #925b42;
-    font-size: clamp(12px, 3.2vw, 18px);
+    font-size: clamp(16px, 3.8vw, 22px);
     line-height: 1.25;
     letter-spacing: 0.7px;
     font-weight: 700;
@@ -1183,7 +1177,7 @@ body:not(.intro-locked) .scroll-indicator {
 .venue-title {
     font-family: 'Playfair Display', serif;
     color: #714b37;
-    font-size: clamp(18px, 4.2vw, 36px);
+    font-size: clamp(15px, 3.4vw, 28px);
     line-height: 1.2;
     font-weight: 600;
 }
@@ -1203,10 +1197,10 @@ body:not(.intro-locked) .scroll-indicator {
 .venue-location-name {
     font-family: 'Cormorant Garamond', serif;
     color: #87563c;
-    font-size: clamp(24px, 4.2vw, 36px);
+    font-size: clamp(28px, 5.2vw, 46px);
     font-weight: 700;
     letter-spacing: 1px;
-    line-height: 1.25;
+    line-height: 1.2;
 }
 
 .venue-location-address {
@@ -1716,19 +1710,97 @@ body:not(.intro-locked) .scroll-indicator {
 .footer-section {
     position: relative;
     width: 100%;
-    padding: 40px 20px 30px;
+    padding: 40px 20px 32px;
     text-align: center;
     background: #e9f2e9;
     z-index: 10;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
 }
 
-.footer-text {
+/* ---- Circular Logo Frame ---- */
+
+.footer-logo-frame {
+    position: relative;
+    width: clamp(130px, 18vw, 190px);
+    height: clamp(130px, 18vw, 190px);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px;
+    background: radial-gradient(
+        circle at 32% 28%,
+        #fffdf2 0%,
+        #f5eddc 55%,
+        #e9dcc0 100%
+    );
+    border: 2px solid #b58d60;
+    box-shadow:
+        0 14px 30px rgba(117, 80, 60, 0.20),
+        0 4px 10px rgba(117, 80, 60, 0.12),
+        inset 0 0 0 6px rgba(255, 253, 242, 0.95),
+        inset 0 0 0 7px rgba(181, 141, 96, 0.45);
+}
+
+.footer-logo-frame::after {
+    content: "";
+    position: absolute;
+    inset: -11px;
+    border-radius: 50%;
+    border: 1px dashed rgba(181, 141, 96, 0.5);
+    pointer-events: none;
+}
+
+.footer-ss-logo {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+    border-radius: 50%;
+    filter: drop-shadow(0 3px 10px rgba(117, 80, 60, 0.18));
+}
+
+/* ---- Date & Time ---- */
+
+.footer-date {
     font-family: 'Cormorant Garamond', serif;
-    font-size: clamp(15px, 2.2vw, 20px);
-    font-weight: 600;
+    font-size: clamp(15px, 2.4vw, 20px);
+    font-weight: 700;
+    letter-spacing: 3px;
+    color: #7e5a3f;
+    margin: 0;
+    text-transform: uppercase;
+    line-height: 1.4;
+}
+
+.footer-date .footer-date-sep {
+    display: inline-block;
+    margin: 0 8px;
+    color: #b58d60;
+    font-weight: 500;
+}
+
+/* ---- Footer Divider ---- */
+
+.footer-divider.premium-divider {
+    margin: 2px auto;
+    max-width: 160px;
+}
+
+/* ---- Footer Text — BIG and BOLD ---- */
+
+.footer-text {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(30px, 5vw, 48px);
+    font-weight: 700;
     letter-spacing: 2.5px;
     color: #74563e;
-    opacity: 0.9;
+    opacity: 0.95;
     margin: 0;
 }
 
@@ -1830,10 +1902,6 @@ body:not(.intro-locked) .scroll-indicator {
         letter-spacing: 2.5px;
     }
 
-    .intro-ss-logo {
-        width: clamp(152px, 7vh, 62px);
-    }
-
     /* ---- Mobile names layer ---- */
 
     .intro-names-layer {
@@ -1863,7 +1931,7 @@ body:not(.intro-locked) .scroll-indicator {
 
 /* =========================================
    SMALL PHONE - MOVE INTRO TEXT DOWN
-   Keep Ganesh & SS logo original sizes
+   Keep Ganesh original size
 ========================================= */
 
 /* =========================================
@@ -1876,12 +1944,12 @@ body:not(.intro-locked) .scroll-indicator {
         width: 80%;
         max-width: 380px;
         padding: 0 5px;
-        gap: 5px;
+        gap: 3px; /* Reduced gap slightly to fit larger text */
     }
 
     .invite-intro {
         font-family: 'Cormorant Garamond', serif;
-        font-size: 13px;
+        font-size: 15px; /* Increased from 13px */
         line-height: 1.4;
         letter-spacing: 0.8px;
         font-weight: 500;
@@ -1889,30 +1957,30 @@ body:not(.intro-locked) .scroll-indicator {
 
     .details-heading {
         font-family: 'Playfair Display', serif;
-        font-size: 19px;
+        font-size: 22px; /* Increased from 19px */
         line-height: 1.25;
         font-weight: 700;
-        margin: 5px 0;
+        margin: 4px 0;
     }
 
     .children-text {
         font-family: 'Cormorant Garamond', serif;
-        font-size: 13px;
+        font-size: 15px; /* Increased from 13px */
         letter-spacing: 1px;
     }
 
     .children-names {
         font-family: 'Cormorant Garamond', serif;
-        font-size: 19px;
-        line-height: 1.25;
+        font-size: 22px; /* Increased from 19px */
+        line-height: 1.35;
         font-weight: 700;
         letter-spacing: 1px;
-        margin: 3px 0 5px;
+        margin: 3px 0 4px;
     }
 
     .details-date {
         font-family: 'Playfair Display', serif;
-        font-size: 19px;
+        font-size: 22px; /* Increased from 19px */
         line-height: 1.3;
         font-weight: 600;
         letter-spacing: 1.5px;
@@ -1921,24 +1989,24 @@ body:not(.intro-locked) .scroll-indicator {
 
     .details-time {
         font-family: 'Poppins', sans-serif;
-        font-size: 14px;
+        font-size: 17px; /* Increased from 14px */
         font-weight: 600;
         letter-spacing: 2.5px;
-        margin-bottom: 6px;
+        margin-bottom: 5px;
     }
 
     .warm-regards {
         font-family: 'Cormorant Garamond', serif;
-        font-size: 14px;
+        font-size: 16px; /* Increased from 14px */
         font-weight: 600;
         letter-spacing: 1.5px;
-        margin-top: 5px;
+        margin-top: 4px;
     }
 
     /* Parents names - stronger emphasis */
     .parents-names {
         font-family: 'Playfair Display', serif;
-        font-size: 17px;
+        font-size: 19px; /* Increased from 17px */
         font-weight: 700;
         line-height: 1.3;
         letter-spacing: 0.5px;
@@ -2018,44 +2086,44 @@ body:not(.intro-locked) .scroll-indicator {
         width: 76%;
         max-width: 370px;
         padding: 0 5px;
-        gap: 3px;
+        gap: 2px;
     }
 
     .invite-intro {
-        font-size: 11px;
+        font-size: 14px; /* Increased from 11px */
         line-height: 1.4;
         letter-spacing: 1px;
     }
 
     .details-heading {
-        font-size: 17px;
+        font-size: 20px; /* Increased from 17px */
         margin: 4px 0;
     }
 
     .children-text {
-        font-size: 11px;
+        font-size: 14px; /* Increased from 11px */
     }
 
     .children-names {
-        font-size: 17px;
+        font-size: 20px; /* Increased from 17px */
         margin-bottom: 4px;
         letter-spacing: 1px;
     }
 
     .details-date {
-        font-size: 17px;
+        font-size: 20px; /* Increased from 17px */
         letter-spacing: 2px;
         margin: 4px 0 2px;
     }
 
     .details-time {
-        font-size: 13px;
+        font-size: 15px; /* Increased from 13px */
         margin-bottom: 5px;
     }
 
     .warm-regards {
         margin-top: 4px;
-        font-size: 12px;
+        font-size: 14px; /* Increased from 12px */
     }
 
     .venue-name {
@@ -2067,7 +2135,7 @@ body:not(.intro-locked) .scroll-indicator {
     }
 
     .parents-names {
-        font-size: 15px;
+        font-size: 17px; /* Increased from 15px */
         margin-top: 4px;
     }
 
@@ -2079,8 +2147,8 @@ body:not(.intro-locked) .scroll-indicator {
         height: auto;
     }
 
-    .venue-title {
-        font-size: clamp(18px, 6.5vw, 32px);
+       .venue-title {
+        font-size: clamp(15px, 4.6vw, 24px);
     }
 
     .venue-subtitle {
@@ -2092,8 +2160,8 @@ body:not(.intro-locked) .scroll-indicator {
         margin-top: 16px;
     }
 
-    .venue-location-name {
-        font-size: clamp(24px, 6.5vw, 32px);
+      .venue-location-name {
+        font-size: clamp(28px, 8.2vw, 40px);
     }
 
     .venue-location-address {
@@ -2164,16 +2232,17 @@ body:not(.intro-locked) .scroll-indicator {
         margin-top: 10px;
         letter-spacing: 1px;
     }
-
+    
+    /* INCREASED TIMER SIZE FOR MOBILE */
     .timer-container {
-        width: min(92%, 300px);
-        gap: 12px;
+        width: min(96%, 320px);
+        gap: 14px;
         margin-top: 22px;
     }
 
     .timer-box {
-        min-height: 74px;
-        padding: 10px 6px;
+        min-height: 90px;
+        padding: 14px 8px;
         border-radius: 15px;
         backdrop-filter: blur(10px) saturate(150%);
         -webkit-backdrop-filter: blur(10px) saturate(150%);
@@ -2185,27 +2254,48 @@ body:not(.intro-locked) .scroll-indicator {
     }
 
     .timer-number {
-        font-size: clamp(22px, 6.5vw, 28px);
+        font-size: 34px; /* Increased from 22px-28px */
     }
 
     .timer-label {
-        font-size: 9px;
+        font-size: 13px; /* Increased from 9px */
         letter-spacing: 1.5px;
-        margin-top: 6px;
+        margin-top: 8px;
+        font-weight: 600;
     }
 
     .countdown-status {
         margin-top: 16px;
     }
 
-    /* FOOTER - REDUCED HEIGHT */
+    /* FOOTER - LOGO FRAME + DATE + LARGER TEXT */
 
-.footer-section {
-    padding: 18px 20px 14px;
-}
+    .footer-section {
+        padding: 22px 20px 18px;
+        gap: 12px;
+    }
+
+    .footer-logo-frame {
+        width: clamp(120px, 34vw, 160px);
+        height: clamp(120px, 34vw, 160px);
+        padding: 8px;
+    }
+
+    .footer-logo-frame::after {
+        inset: -8px;
+    }
+
+    .footer-date {
+        font-size: 15px;
+        letter-spacing: 2px;
+    }
+
+    .footer-date .footer-date-sep {
+        margin: 0 6px;
+    }
 
     .footer-text {
-        font-size: 14px;
+        font-size: 23px;
         letter-spacing: 2px;
     }
 }
@@ -2213,7 +2303,7 @@ body:not(.intro-locked) .scroll-indicator {
 /* Mobile */
 @media (max-width: 768px) {
     .footer-section {
-        padding: 14px 16px 10px;
+        padding: 18px 16px 14px;
     }
 }
 
@@ -2248,16 +2338,12 @@ body:not(.intro-locked) .scroll-indicator {
         letter-spacing: 2px;
     }
 
-    .intro-ss-logo {
-        width: 120px;
-    }
-
     .intro-names-layer {
         top: 20%;
     }
 
     .intro-names-kicker {
-        font-size: 9px;
+        font-size: 18px;
         letter-spacing: 2.5px;
     }
 
@@ -2293,35 +2379,35 @@ body:not(.intro-locked) .scroll-indicator {
     }
 
     .invite-intro {
-        font-size: 10px;
+        font-size: 14px;
     }
 
     .details-heading {
-        font-size: 15px;
+        font-size: 20px;
     }
 
     .children-text {
-        font-size: 10px;
+        font-size: 14px;
     }
 
     .children-names {
-        font-size: 15px;
+        font-size: 20px;
     }
 
     .details-date {
-        font-size: 15px;
+        font-size: 20px;
     }
 
     .details-time {
-        font-size: 12px;
+        font-size: 15px;
     }
 
     .warm-regards {
-        font-size: 11px;
+        font-size: 14px;
     }
 
     .parents-names {
-        font-size: 14px;
+        font-size: 17px;
     }
 
     .venue-name {
@@ -2332,16 +2418,16 @@ body:not(.intro-locked) .scroll-indicator {
         font-size: 12px;
     }
 
-    .venue-title {
-        font-size: 18px;
+     .venue-title {
+        font-size: 15px;
     }
 
     .venue-subtitle {
         font-size: 14px;
     }
 
-    .venue-location-name {
-        font-size: 24px;
+     .venue-location-name {
+        font-size: 28px;
     }
 
     .venue-location-address {
@@ -2368,7 +2454,7 @@ body:not(.intro-locked) .scroll-indicator {
     }
 
     .venue-lunch-sub {
-        font-size: 12px;
+        font-size: 20px;
     }
 
     .countdown-title {
@@ -2376,13 +2462,36 @@ body:not(.intro-locked) .scroll-indicator {
     }
 
     .timer-container {
-        width: min(94%, 265px);
+        width: min(96%, 280px);
         gap: 10px;
     }
 
     .timer-box {
-        min-height: 66px;
+        min-height: 80px;
         border-radius: 13px;
+    }
+    
+    .timer-number {
+        font-size: 30px;
+    }
+
+    .timer-label {
+        font-size: 11px;
+    }
+
+    .footer-logo-frame {
+        width: clamp(110px, 32vw, 140px);
+        height: clamp(110px, 32vw, 140px);
+        padding: 7px;
+    }
+
+    .footer-date {
+        font-size: 13px;
+        letter-spacing: 1.5px;
+    }
+
+    .footer-text {
+        font-size: 20px;
     }
 }
 
@@ -2414,10 +2523,6 @@ body:not(.intro-locked) .scroll-indicator {
 
     .intro-subhamastu {
         font-size: 10px;
-    }
-
-    .intro-ss-logo {
-        width: 158px;
     }
 
     .intro-names-layer {
@@ -2497,50 +2602,50 @@ body:not(.intro-locked) .scroll-indicator {
 ========================================== */
 
 .details-content .invite-intro {
-    font-size: clamp(11px, 2.8vw, 15px);
+    font-size: clamp(13px, 3vw, 17px);
     line-height: 1.35;
     letter-spacing: 0.7px;
     margin: 0;
 }
 
 .details-content .details-heading {
-    font-size: clamp(16px, 4.3vw, 23px);
+    font-size: clamp(20px, 4.5vw, 28px);
     line-height: 1.2;
     margin: 5px 0;
 }
 
 .details-content .children-text {
-    font-size: clamp(11px, 2.8vw, 15px);
+    font-size: clamp(13px, 3vw, 17px);
     letter-spacing: 1px;
     margin: 0;
 }
 
 .details-content .children-names {
-    font-size: clamp(16px, 4.2vw, 23px);
-    line-height: 1.2;
+    font-size: clamp(20px, 4.5vw, 28px);
+    line-height: 1.35;
     letter-spacing: 1px;
     margin: 2px 0 5px;
 }
 
 .details-content .details-date {
-    font-size: clamp(16px, 4vw, 22px);
+    font-size: clamp(18px, 4.2vw, 26px);
     letter-spacing: 1.5px;
     margin: 2px 0;
 }
 
 .details-content .details-time {
-    font-size: clamp(12px, 3.3vw, 17px);
+    font-size: clamp(14px, 3.5vw, 20px);
     letter-spacing: 3px;
     margin: 0 0 7px;
 }
 
 .details-content .warm-regards {
-    font-size: clamp(12px, 3vw, 16px);
+    font-size: clamp(14px, 3.2vw, 18px);
     margin: 4px 0 0;
 }
 
 .details-content .parents-names {
-    font-size: clamp(14px, 3.2vw, 18px);
+    font-size: clamp(16px, 3.8vw, 22px);
     line-height: 1.25;
     letter-spacing: 0.7px;
     margin: 0;
@@ -2549,76 +2654,167 @@ body:not(.intro-locked) .scroll-indicator {
 @media (max-width: 768px) {
 
     .details-content .invite-intro {
-        font-size: 11px;
+        font-size: 15px;
     }
 
     .details-content .details-heading {
-        font-size: 17px;
+        font-size: 22px;
         margin: 4px 0;
     }
 
     .details-content .children-text {
-        font-size: 11px;
+        font-size: 15px;
     }
 
     .details-content .children-names {
-        font-size: 17px;
+        font-size: 22px;
         margin-bottom: 4px;
     }
 
     .details-content .details-date {
-        font-size: 17px;
+        font-size: 22px;
     }
 
     .details-content .details-time {
-        font-size: 13px;
+        font-size: 17px;
         margin-bottom: 5px;
     }
 
     .details-content .warm-regards {
-        font-size: 12px;
+        font-size: 16px;
         margin-top: 4px;
     }
 
     .details-content .parents-names {
-        font-size: 14px;
+        font-size: 19px;
     }
 }
 
 @media (max-width: 380px) {
 
     .details-content .invite-intro {
-        font-size: 10px;
+        font-size: 14px;
     }
 
     .details-content .details-heading {
-        font-size: 15px;
+        font-size: 20px;
     }
 
     .details-content .children-text {
-        font-size: 10px;
+        font-size: 14px;
     }
 
     .details-content .children-names {
-        font-size: 15px;
+        font-size: 20px;
     }
 
     .details-content .details-date {
-        font-size: 15px;
+        font-size: 20px;
     }
 
     .details-content .details-time {
-        font-size: 12px;
+        font-size: 15px;
     }
 
     .details-content .warm-regards {
-        font-size: 11px;
+        font-size: 14px;
     }
 
     .details-content .parents-names {
-        font-size: 14px;
+        font-size: 17px;
     }
 }
+
+
+/* =========================================
+   INTRO ONLY — CHAMPAGNE GOLD & IVORY
+========================================= */
+
+
+/* =========================================
+   INITIAL INTRO COVER — CHAMPAGNE GOLD
+========================================= */
+
+.intro .intro-overlay .intro-eyebrow {
+    color: #EAD99A !important;
+    text-shadow: none !important;
+}
+
+.intro .intro-overlay .intro-title,
+.intro .intro-overlay .intro-names {
+    color: #FFF0B8 !important;
+    text-shadow: none !important;
+}
+
+.intro .intro-overlay .intro-title span {
+    color: #E8CC7D !important;
+}
+
+/* Top Telugu blessing */
+.intro .intro-subhamastu {
+    color: #FFF0B8 !important;
+    text-shadow: none !important;
+}
+
+/* Remove white glow from initial cover */
+
+/* GREEN SHADOW BEHIND INTRO TEXT ONLY */
+.intro .intro-overlay::before {
+    content: "";
+    display: block !important;
+
+    position: absolute;
+    inset: -38px -30px;
+    z-index: -1;
+
+    border-radius: 50%;
+
+    background: radial-gradient(
+        ellipse at center,
+        rgba(20, 58, 5, 0.68) 0%,
+        rgba(35, 83, 8, 0.48) 45%,
+        rgba(35, 83, 8, 0.18) 68%,
+        rgba(35, 83, 8, 0) 82%
+    );
+
+    filter: blur(14px);
+    pointer-events: none;
+}
+
+
+/* Tap button */
+.intro .intro-tap {
+    color: #29430F !important;
+}
+
+/* =========================================
+   OPENED INTRO — PRESERVE ORIGINAL COLORS
+========================================= */
+
+.intro .intro-names-layer .intro-names-kicker {
+    color: #7d6349 !important;
+    text-shadow: none !important;
+}
+
+.intro .intro-names-layer .intro-names-text {
+    color: #6f4630 !important;
+    text-shadow: none !important;
+}
+
+.intro .intro-names-layer .intro-names-amp {
+    color: #b07a4c !important;
+}
+
+.intro .intro-names-layer .intro-names-line {
+    background: #b58d60 !important;
+}
+
+/* Preserve original names-layer background */
+.intro .intro-names-layer::before {
+    display: block !important;
+}
+
+
 
 </style>
 
@@ -2761,7 +2957,7 @@ body:not(.intro-locked) .scroll-indicator {
         draggable="false"
     >
 
-    <!-- Top Blessing: Vinayaka + Subhamastu + S&S Logo -->
+    <!-- Top Blessing: Vinayaka + Subhamastu -->
     <div class="intro-blessing" aria-hidden="true">
         <img
             src="Asset/ganeshimg.png"
@@ -2769,13 +2965,7 @@ body:not(.intro-locked) .scroll-indicator {
             alt="Lord Vinayaka"
             draggable="false"
         >
-        <p class="intro-subhamastu">॥ शुभमस्तु ॥</p>
-        <img
-            src="Asset/SSlogo.png"
-            class="intro-ss-logo"
-            alt="Sreshta and Shreya Logo"
-            draggable="false"
-        >
+        <p class="intro-subhamastu">॥ శ్రీరస్తు – శుభమస్తు – అవిఘ్నమస్తు ॥</p>
     </div>
 
     <!-- Names Layer (revealed after opening) -->
@@ -2846,7 +3036,10 @@ body:not(.intro-locked) .scroll-indicator {
         </h1>
         <div class="hero-divider premium-divider"><span></span></div>
         <p class="hero-subtitle">Celebrating Our Little Stars</p>
-        <p class="intro-names-text">Lakshmi Sreshta <br>&<br> Isha Shreya</p>
+        <p class="intro-names-text">
+            Lakshmi Sreshta <br>
+            &amp; Isha Shreya
+        </p>
     </div>
 
 
@@ -2893,8 +3086,11 @@ body:not(.intro-locked) .scroll-indicator {
         </p>
         <h2 class="details-heading">Half Saree Ceremony</h2>
         <p class="children-text">of our beloved children</p>
-        <p class="children-names">Lakshmi Sreshta & Isha Shreya</p>
-        <p class="invite-intro">on Monday</p>
+        <p class="children-names">
+            Lakshmi Sreshta <br>
+            &amp;<br> Isha Shreya
+        </p>
+        <p class="invite-intro">on Sunday</p>
         <p class="details-date">December 06 | 2026</p>
         <p class="details-time">11 : 00 AM</p>
         <p class="warm-regards">Warm Regards,</p>
@@ -3077,7 +3273,25 @@ body:not(.intro-locked) .scroll-indicator {
      FOOTER SECTION
 ===================================== -->
 <section class="footer-section" id="footer">
+
+    <div class="footer-logo-frame">
+        <img
+            src="Asset/SSlogo.png"
+            class="footer-ss-logo"
+            alt="Sreshta and Shreya Logo"
+        >
+    </div>
+
+    <p class="footer-date">
+        December 06, 2026
+        <span class="footer-date-sep">&bull;</span>
+        11:00 AM
+    </p>
+
+    <div class="footer-divider premium-divider"><span></span></div>
+
     <p class="footer-text">With Love, Sreshta &amp; Shreya</p>
+
 </section>
 
 
