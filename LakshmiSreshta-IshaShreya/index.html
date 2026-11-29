@@ -1938,6 +1938,24 @@ body:not(.intro-locked) .scroll-indicator {
    SECTION 2 - ENHANCED INVITATION CONTENT
 ========================================= */
 
+/* FIX SUNDAY TEXT ON LARGER MOBILE DEVICES */
+@media (min-width: 381px) and (max-width: 768px) {
+    .venue-lunch-item:first-child .venue-lunch-sub {
+        font-size: 26px !important;
+        line-height: 1.2 !important;
+    }
+}
+
+/* ON SUNDAY — LARGER TEXT ON ALL MOBILE DEVICES */
+@media (max-width: 768px) {
+    .details-content .children-names + .invite-intro {
+        font-size: clamp(22px, 4.5vw, 19px);
+        font-weight: 600;
+        line-height: 1.4;
+        letter-spacing: 1.2px;
+    }
+}
+
 @media (max-width: 768px) {
 
     .details-content {
@@ -1949,7 +1967,7 @@ body:not(.intro-locked) .scroll-indicator {
 
     .invite-intro {
         font-family: 'Cormorant Garamond', serif;
-        font-size: 15px; /* Increased from 13px */
+        font-size: 25px; /* Increased from 13px */
         line-height: 1.4;
         letter-spacing: 0.8px;
         font-weight: 500;
@@ -2090,7 +2108,7 @@ body:not(.intro-locked) .scroll-indicator {
     }
 
     .invite-intro {
-        font-size: 14px; /* Increased from 11px */
+        font-size: 24px; /* Increased from 11px */
         line-height: 1.4;
         letter-spacing: 1px;
     }
@@ -2105,7 +2123,7 @@ body:not(.intro-locked) .scroll-indicator {
     }
 
     .children-names {
-        font-size: 20px; /* Increased from 17px */
+        font-size: 23px; /* Increased from 17px */
         margin-bottom: 4px;
         letter-spacing: 1px;
     }
@@ -2379,7 +2397,7 @@ body:not(.intro-locked) .scroll-indicator {
     }
 
     .invite-intro {
-        font-size: 14px;
+        font-size: 24px;
     }
 
     .details-heading {
@@ -2391,7 +2409,7 @@ body:not(.intro-locked) .scroll-indicator {
     }
 
     .children-names {
-        font-size: 20px;
+        font-size: 23px;
     }
 
     .details-date {
@@ -2667,7 +2685,7 @@ body:not(.intro-locked) .scroll-indicator {
     }
 
     .details-content .children-names {
-        font-size: 22px;
+        font-size: 26px;
         margin-bottom: 4px;
     }
 
@@ -2705,7 +2723,7 @@ body:not(.intro-locked) .scroll-indicator {
     }
 
     .details-content .children-names {
-        font-size: 20px;
+        font-size: 26px;
     }
 
     .details-content .details-date {
