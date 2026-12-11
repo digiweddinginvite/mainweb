@@ -111,7 +111,7 @@
       }
 
       /* =========================================================
-   INTRO — STANDALONE FIRST PAGE
+   INTRO — ENVELOPE
    ========================================================= */
 
       .intro {
@@ -119,13 +119,11 @@
         inset: 0;
         z-index: 100;
         overflow: hidden;
-        background: #a9d6f2;
+        background: #e8d5c4;
         isolation: isolate;
         cursor: pointer;
-        perspective: 1200px;
-        perspective-origin: 50% 46%;
         opacity: 1;
-        transition: opacity 1.2s cubic-bezier(0.22, 0.61, 0.36, 1);
+        transition: opacity 1.2s ease;
       }
 
       .intro.is-done {
@@ -134,20 +132,20 @@
         cursor: default;
       }
 
-      .intro-sky {
+      .intro-envelope {
         position: absolute;
         inset: 0;
         width: 100%;
         height: 100%;
         object-fit: cover;
-        object-position: center top;
+        object-position: center;
         z-index: 1;
-        transform: translate3d(0, 0, -420px) scale(1.485);
-        transform-origin: center center;
+        transition: transform 1.2s cubic-bezier(0.22, 0.61, 0.36, 1);
         will-change: transform;
-        pointer-events: none;
-        user-select: none;
-        -webkit-user-drag: none;
+      }
+
+      .intro.is-opening .intro-envelope {
+        transform: scale(1.08);
       }
 
       .intro-names {
@@ -162,10 +160,13 @@
         text-shadow:
           0 2px 26px rgba(255, 255, 255, 0.85),
           0 1px 4px rgba(255, 255, 255, 0.55);
-        transform: translate3d(0, 0, 70px) scale(0.9417);
-        transform-origin: 50% 50%;
-        will-change: transform, opacity;
+        transition: opacity 1s ease, transform 1s ease;
         pointer-events: none;
+      }
+
+      .intro.is-opening .intro-names {
+        opacity: 0;
+        transform: translateY(-20px);
       }
 
       .intro-names-kicker {
@@ -200,68 +201,56 @@
         opacity: 0.78;
       }
 
-      .intro-temple-wrap {
-        position: absolute;
-        inset: 0;
-        z-index: 3;
-        overflow: hidden;
-        pointer-events: none;
-        display: block;
-        perspective: 1400px;
-        perspective-origin: 50% 50%;
-      }
-
-      .intro-temple {
-        display: block;
-        position: absolute;
-        top: 0;
-        left: 47%;
-        height: 150vh;
-        height: 150svh;
-        width: auto;
-        max-width: none;
-        max-height: none;
-        transform: translate3d(-50%, 0, 0) scale(1);
-        transform-origin: 50% 91.5%;
-        will-change: transform;
-        backface-visibility: hidden;
-        pointer-events: none;
-        user-select: none;
-        -webkit-user-drag: none;
-      }
-
       .intro-fade {
         position: absolute;
         inset: 0;
         z-index: 6;
         opacity: 0;
         pointer-events: none;
-        transform-origin: center center;
-        will-change: transform, opacity;
-        background: radial-gradient(
-          circle at 50% 52%,
-          #fffdf6 0%,
-          #fff8ec 58%,
-          #fffaf1 100%
-        );
+        background: var(--cream);
+        transition: opacity 1.2s ease;
+      }
+
+      .intro.is-opening .intro-fade {
+        opacity: 1;
       }
 
       .intro-cue {
         position: absolute;
         left: 50%;
         bottom: 26px;
-        z-index: 7;
-        transform: translate3d(-50%, 0, 45px) scale(0.9625);
-        transform-origin: 50% 50%;
-        color: #3f4d57;
+        z-index: 99;
+        transform: translateX(-50%);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        color: #ffffff;
         font: 600 10px Arial, sans-serif;
         letter-spacing: 0.3em;
         text-transform: uppercase;
         white-space: nowrap;
         text-align: center;
-        text-shadow: 0 2px 12px rgba(255, 255, 255, 0.88);
+        text-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);
         pointer-events: none;
-        will-change: transform, opacity;
+        transition: opacity 0.6s ease, transform 0.6s ease;
+      }
+
+      .intro.is-opening .intro-cue {
+        opacity: 0;
+        transform: translate(-50%, 10px);
+      }
+
+      .intro-cue-label {
+        display: inline-block;
+        padding: 9px 15px;
+        color: #ffffff;
+        background: rgba(34, 59, 75, 0.76);
+        border: 1px solid rgba(255, 255, 255, 0.86);
+        border-radius: 999px;
+        box-shadow: 0 8px 24px rgba(16, 39, 54, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+        animation: introCuePulse 2.6s ease-in-out infinite;
       }
 
       .intro-cue::after {
@@ -271,9 +260,14 @@
         height: 9px;
         margin: 12px auto 0;
         border-radius: 50%;
-        background: currentColor;
-        opacity: 0.5;
+        background: #ffffff;
+        opacity: 0.8;
         animation: introCueTap 1.9s ease-in-out infinite;
+      }
+
+      @keyframes introCuePulse {
+        0%, 100% { box-shadow: 0 8px 24px rgba(16, 39, 54, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 0 0 0 rgba(255, 255, 255, 0.45); }
+        50% { box-shadow: 0 8px 24px rgba(16, 39, 54, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 0 0 11px rgba(255, 255, 255, 0); }
       }
 
       @keyframes introCueTap {
@@ -282,16 +276,17 @@
       }
 
       @media (max-width: 700px) {
-        .intro-temple { height: 128vh; height: 128svh; }
-        .intro-names { padding: 64px 16px 0; transform: translate3d(0, 0, 55px) scale(0.9542); }
+        .intro-names { padding: 64px 16px 0; }
         .intro-names-kicker { margin-bottom: 12px; font-size: 9px; letter-spacing: 0.28em; }
         .intro-names-date { margin-top: 12px; font-size: 12px; letter-spacing: 0.22em; }
-        .intro-cue { bottom: 18px; font-size: 8px; letter-spacing: 0.24em; }
+        .intro-cue { bottom: calc(28px + env(safe-area-inset-bottom, 0px)); font-size: 14px; letter-spacing: 0.24em; }
+        .intro-cue-label { padding: 10px 12px; }
         .intro-cue::after { width: 8px; height: 8px; margin-top: 10px; }
       }
 
       @media (prefers-reduced-motion: reduce) {
-        .intro-cue::after { animation: none; }
+        .intro-cue::after, .intro-cue-label { animation: none; }
+        .intro-envelope, .intro-names, .intro-cue { transition: none; }
       }
 
       /* =========================================================
@@ -435,28 +430,59 @@
         text-shadow: 0 2px 15px rgba(255, 255, 255, 0.95);
       }
 
+      /* ---------- SCROLL CUE ---------- */
+
       .scroll-cue {
         position: absolute;
         bottom: 20px;
         left: 50%;
         z-index: 30;
         transform: translateX(-50%);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
         color: var(--ink);
         font: 600 9px Arial, sans-serif;
         letter-spacing: 0.25em;
         text-transform: uppercase;
         white-space: nowrap;
-        text-shadow: 0 2px 12px rgba(255, 255, 255, 0.95);
         pointer-events: none;
+      }
+
+      .scroll-cue-label {
+        display: inline-block;
+        padding: 8px 14px 8px calc(14px + 0.25em);
+        color: var(--ink);
+        background: rgba(255, 250, 241, 0.88);
+        border: 1px solid rgba(200, 155, 85, 0.55);
+        border-radius: 999px;
+        box-shadow:
+          0 8px 22px rgba(94, 62, 45, 0.18),
+          inset 0 1px 0 rgba(255, 255, 255, 0.95),
+          inset 0 -1px 0 rgba(200, 155, 85, 0.14);
+        backdrop-filter: blur(10px) saturate(150%);
+        -webkit-backdrop-filter: blur(10px) saturate(150%);
       }
 
       .scroll-cue::after {
         content: "";
         display: block;
+        flex: 0 0 auto;
         width: 1px;
-        height: 34px;
-        margin: 9px auto 0;
+        height: 30px;
+        margin: 10px auto 0;
         background: currentColor;
+        opacity: 0.55;
+        animation: heroCueLine 1.8s ease-in-out infinite;
+      }
+
+      @keyframes heroCueLine {
+        0%, 100% { transform: translateY(0); opacity: 0.35; }
+        50% { transform: translateY(7px); opacity: 0.9; }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .scroll-cue::after { animation: none; }
       }
 
       /* =========================================================
@@ -581,7 +607,6 @@
         text-transform: uppercase;
       }
 
-      /* Divider between names and address */
       .parent-divider {
         width: 46px;
         height: 1px;
@@ -644,7 +669,19 @@
    EVENTS
 ========================================================= */
 
-      .events { background: #fdf7ee; }
+      .events {
+        background: #fdf7ee;
+        text-align: center;
+      }
+
+      .events .container {
+        text-align: center;
+      }
+
+      .events-heading {
+        text-align: center;
+        margin: 0 auto;
+      }
 
       .events-grid {
         display: grid;
@@ -702,6 +739,8 @@
         position: relative;
         z-index: 2;
         width: 100%;
+        max-width: 100%;
+        margin: 0 auto;
         min-height: 82px;
         display: flex;
         flex-direction: column;
@@ -711,7 +750,6 @@
         transform: translateZ(28px);
       }
 
-      /* ↓ Reduced title size */
       .event-card h3 {
         order: 1;
         width: 100%;
@@ -720,13 +758,14 @@
         font-size: 24px;
         font-weight: 500;
         line-height: 1.1;
+        text-align: center;
         transform: translateZ(28px);
       }
 
       .event-date {
         order: 2;
         width: 100%;
-        margin: 0;
+        margin: 0 auto;
         display: flex;
         flex-direction: column;
         align-items: center;
@@ -736,12 +775,27 @@
         font: 600 10px Arial, sans-serif;
         letter-spacing: 0.15em;
         line-height: 1.4;
+        text-align: center;
         text-transform: uppercase;
         transform: translateZ(25px);
       }
 
-      .event-day { display: block; white-space: nowrap; }
-      .event-time { display: block; white-space: nowrap; color: var(--light-text); font: 600 10px Arial, sans-serif; letter-spacing: 0.12em; }
+      .event-day {
+        display: block;
+        width: 100%;
+        white-space: nowrap;
+        text-align: center;
+      }
+
+      .event-time {
+        display: block;
+        width: 100%;
+        white-space: nowrap;
+        text-align: center;
+        color: var(--light-text);
+        font: 600 10px Arial, sans-serif;
+        letter-spacing: 0.12em;
+      }
 
       .event-location {
         order: 3;
@@ -749,7 +803,7 @@
         align-items: center;
         justify-content: center;
         gap: 6px;
-        margin-top: 14px;
+        margin: 14px auto 0;
         padding: 8px 15px;
         border: 1px solid rgba(200, 155, 85, 0.55);
         border-radius: 999px;
@@ -758,6 +812,7 @@
         font: 600 9px Arial, sans-serif;
         letter-spacing: 0.14em;
         line-height: 1;
+        text-align: center;
         text-transform: uppercase;
         white-space: nowrap;
         box-shadow: 0 6px 16px rgba(100, 70, 50, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.95);
@@ -1022,6 +1077,8 @@
         .hero-date { margin-top: 14px; font-size: 14px; letter-spacing: 0.12em; }
         .hero-sub { max-width: 320px; margin-top: 13px; font-size: 15.5px; line-height: 1.8; }
         .scroll-cue { bottom: 14px; font-size: 7px; }
+        .scroll-cue-label { padding: 6px 11px 6px calc(11px + 0.25em); }
+        .scroll-cue::after { height: 24px; margin-top: 8px; }
         .venue { min-height: 720px; align-items: flex-start; justify-content: center; padding-top: 0 !important; padding-bottom: 80px; background-position: 62% center; }
         .venue-content { top: 24px; left: 50%; width: calc(100% - 24px); padding: 20px; text-align: center; }
         .venue-content h2 { margin-bottom: 14px; }
@@ -1030,7 +1087,7 @@
         .venue-content > .map-btn + .map-btn { margin-left: 0; }
         .events-grid { grid-template-columns: 1fr; gap: 20px; max-width: 420px; }
         .event-card { width: 100%; aspect-ratio: 1.75 / 1; height: auto; min-height: 0; margin: 0 auto; }
-        .event-location { margin-top: 12px; padding: 7px 13px; font-size: 8px; letter-spacing: 0.12em; gap: 5px; }
+        .event-location { margin: 12px auto 0; padding: 7px 13px; font-size: 8px; letter-spacing: 0.12em; gap: 5px; }
         .event-location svg { width: 10px; height: 10px; }
       }
 
@@ -1048,13 +1105,15 @@
         .hero-and { margin: 6px 0; font-size: 16px; }
         .hero-date { margin-top: 11px; font-size: 12px; letter-spacing: 0.11em; }
         .hero-sub { max-width: 280px; margin-top: 10px; font-size: 13px; line-height: 1.55; }
-        .scroll-cue { bottom: 11px; font-size: 6px; }
+        .scroll-cue { bottom: 11px; font-size: 7px; }
+        .scroll-cue-label { padding: 5px 10px 5px calc(10px + 0.25em); }
+        .scroll-cue::after { height: 20px; margin-top: 7px; }
         .event-card { width: 100%; aspect-ratio: 1.75 / 1; height: auto; min-height: 0; }
         .event-content { min-height: 70px; padding-top: 8px; transform: translateZ(20px); }
         .event-card h3 { margin-bottom: 8px; font-size: 20px; line-height: 1.1; }
         .event-date { font-size: 8px; letter-spacing: 0.12em; gap: 2px; }
         .event-time { font-size: 8px; letter-spacing: 0.1em; }
-        .event-location { margin-top: 9px; padding: 6px 12px; font-size: 7.5px; letter-spacing: 0.1em; gap: 5px; }
+        .event-location { margin: 9px auto 0; padding: 6px 12px; font-size: 7.5px; letter-spacing: 0.1em; gap: 5px; }
         .event-location svg { width: 9px; height: 9px; }
       }
 
@@ -1074,7 +1133,7 @@
         .event-card h3 { margin-bottom: 8px; font-size: 22px; }
         .event-date { gap: 2px; font-size: 9px; letter-spacing: 0.12em; }
         .event-time { font-size: 9px; letter-spacing: 0.1em; }
-        .event-location { margin-top: 10px; padding: 7px 13px; font-size: 8px; letter-spacing: 0.12em; }
+        .event-location { margin: 10px auto 0; padding: 7px 13px; font-size: 8px; letter-spacing: 0.12em; }
         .event-location svg { width: 10px; height: 10px; }
       }
 
@@ -1094,7 +1153,7 @@
         .countdown-item::after { animation: none; opacity: 0; }
       }
 
-      .events .section-copy { font-size: 14px; line-height: 1.6; max-width: 560px; }
+      .events .section-copy { font-size: 14px; line-height: 1.6; max-width: 560px; margin-left: auto; margin-right: auto; }
       @media (max-width: 700px) {
         .events .section-copy { font-size: 12px; line-height: 1.5; max-width: 310px; }
       }
@@ -1137,7 +1196,7 @@
         .event-content { min-height: 84px; }
         .event-card h3 { margin-bottom: 9px; font-size: 24px; }
         .event-date { gap: 3px; font-size: 10px; }
-        .event-location { margin-top: 12px; padding: 8px 15px; font-size: 9px; }
+        .event-location { margin: 12px auto 0; padding: 8px 15px; font-size: 9px; }
         .venue { min-height: 860px; background-position: center center; }
         .venue-content { top: 44px; width: min(820px, calc(100% - 60px)); }
         .venue-content h2 { margin-bottom: 22px; font-size: clamp(52px, 5.5vw, 78px); }
@@ -1211,59 +1270,6 @@
         .music-toggle { transition: opacity 0.3s ease; }
       }
 
-      /* =========================================================
-   FIX: INTRO TAP CUE VISIBILITY
-========================================================= */
-
-      .intro-cue {
-        z-index: 99;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        bottom: calc(28px + env(safe-area-inset-bottom, 0px));
-        color: #ffffff;
-        text-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);
-        visibility: visible;
-        white-space: nowrap;
-      }
-
-      .intro-cue-label {
-        display: inline-block;
-        padding: 9px 15px;
-        color: #ffffff;
-        background: rgba(34, 59, 75, 0.76);
-        border: 1px solid rgba(255, 255, 255, 0.86);
-        border-radius: 999px;
-        box-shadow: 0 8px 24px rgba(16, 39, 54, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.18);
-        backdrop-filter: blur(8px);
-        -webkit-backdrop-filter: blur(8px);
-        animation: introCuePulse 2.6s ease-in-out infinite;
-      }
-
-      @keyframes introCuePulse {
-        0%, 100% { box-shadow: 0 8px 24px rgba(16, 39, 54, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 0 0 0 rgba(255, 255, 255, 0.45); }
-        50% { box-shadow: 0 8px 24px rgba(16, 39, 54, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 0 0 11px rgba(255, 255, 255, 0); }
-      }
-
-      .intro-cue::after { background: #ffffff; opacity: 0.8; }
-
-      @media (max-width: 700px) {
-        .intro-cue { bottom: calc(28px + env(safe-area-inset-bottom, 0px)); font-size: 14px; letter-spacing: 0.24em; }
-        .intro-cue-label { padding: 10px 12px; }
-        .intro-cue::after { width: 8px; height: 8px; margin-top: 10px; }
-      }
-
-      .scroll-cue::after { animation: heroCueLine 1.8s ease-in-out infinite; }
-
-      @keyframes heroCueLine {
-        0%, 100% { transform: translateY(0); opacity: 0.35; }
-        50% { transform: translateY(7px); opacity: 0.9; }
-      }
-
-      @media (prefers-reduced-motion: reduce) {
-        .intro-cue::after, .intro-cue-label, .scroll-cue::after { animation: none; }
-      }
-
       /* ==========================================
    REMOVE BLUE TAP HIGHLIGHT — FULL WEBSITE
    ========================================== */
@@ -1291,6 +1297,47 @@
       }
 
       :focus-visible { outline: 2px solid #d9828b !important; outline-offset: 3px; }
+
+
+/* =========================================
+   WEDDING EVENTS — PERFECT CENTER ALIGNMENT
+   ALL DEVICES
+========================================= */
+
+.events .event-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: center !important;
+  align-items: center;
+  text-align: center;
+}
+
+.events .event-content {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center !important;
+  align-items: center;
+  text-align: center;
+  margin: 0 auto;
+  min-height: 0;
+}
+
+.events .event-card h3,
+.events .event-date,
+.events .event-day,
+.events .event-time {
+  width: 100%;
+  text-align: center !important;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.events .event-date {
+  align-items: center;
+  justify-content: center;
+}
+
     </style>
   </head>
 
@@ -1306,8 +1353,8 @@
      INTRO
 ========================================================= -->
 
-    <section class="intro" id="intro">
-      <img src="assets/skybg.png" class="intro-sky" alt="" aria-hidden="true" />
+    <section class="intro" id="intro" role="button" tabindex="0" aria-label="Tap to open invitation">
+      <img src="assets/envelopeimg.png" class="intro-envelope" alt="Wedding Envelope" />
 
       <div class="intro-names" id="introNames" aria-hidden="true">
         <div class="intro-names-kicker">Together with their families</div>
@@ -1315,14 +1362,10 @@
         <div class="intro-names-date">27 · 01 · 2027</div>
       </div>
 
-      <div class="intro-temple-wrap">
-        <img src="assets/templeimg.png" class="intro-temple" id="introTemple" alt="" aria-hidden="true" />
-      </div>
-
       <div class="intro-fade" id="introFade" aria-hidden="true"></div>
 
       <div class="intro-cue" id="introCue">
-        <span class="intro-cue-label">Tap to enter</span>
+        <span class="intro-cue-label">Tap to open</span>
       </div>
     </section>
 
@@ -1350,7 +1393,7 @@
           </p>
         </div>
       </div>
-      <div class="scroll-cue" aria-hidden="true">Scroll down</div>
+      <div class="scroll-cue" aria-hidden="true"><span class="scroll-cue-label">Scroll down</span></div>
     </header>
 
     <!-- =========================================================
@@ -1360,7 +1403,7 @@
     <section class="section parents" id="parents">
       <div class="container">
         <div class="parents-heading reveal">
-          <span class="eyebrow"> With the blessings of our families </span>
+          <span class="eyebrow"> Families </span>
           <h2 class="section-title">Our Beloved Parents</h2>
           <p class="section-copy">
             With their love, blessings and endless support, we begin this
@@ -1418,7 +1461,7 @@
 
     <section class="section events" id="events">
       <div class="container">
-        <div class="reveal" style="text-align: center">
+        <div class="reveal events-heading">
           <span class="eyebrow"> Save the date </span>
           <h2 class="section-title">Wedding Celebrations</h2>
           <p class="section-copy">
@@ -1435,18 +1478,7 @@
                 <span class="event-day">Wednesday, 27 January 2027</span>
                 <span class="event-time">10:15 AM – 10:45 AM</span>
               </div>
-              <a
-                class="event-location"
-                href="https://maps.google.com/?q=Anandavalleeshwaram+Sri+Mahadevar+Temple,+Kollam,+Kerala"
-                target="_blank"
-                rel="noopener"
-                aria-label="Open location for the Wedding Ceremony in Google Maps"
-              >
-                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-                  <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z" />
-                </svg>
-                Location
-              </a>
+             
             </div>
           </article>
 
@@ -1457,18 +1489,7 @@
                 <span class="event-day">Wednesday, 27 January 2027</span>
                 <span class="event-time">11:30 AM onwards</span>
               </div>
-              <a
-                class="event-location"
-                href="https://maps.google.com/?q=Prashanthi+Hotel,+Kollam,+Kerala"
-                target="_blank"
-                rel="noopener"
-                aria-label="Open location for Lunch and Celebrations in Google Maps"
-              >
-                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-                  <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z" />
-                </svg>
-                Location
-              </a>
+             
             </div>
           </article>
         </div>
@@ -1483,7 +1504,7 @@
       <div class="container">
         <div class="venue-content">
           <span class="eyebrow"> The celebration awaits </span>
-          <h2>Our Venues</h2>
+          <h2>Venues</h2>
           <div class="details">
             <div class="detail">
               <strong> Wedding Ceremony </strong>
@@ -1577,67 +1598,18 @@
 
     <script>
       /* =========================================================
-   INTRO — TAP TO ENTER + SCROLL-DRIVEN 3D PARALLAX
+   INTRO — TAP TO OPEN ENVELOPE & SMOOTH TRANSITION
    ========================================================= */
 
       (function () {
         const intro = document.getElementById("intro");
         if (!intro) return;
 
-        const sky = intro.querySelector(".intro-sky");
-        const temple = document.getElementById("introTemple");
-        const names = document.getElementById("introNames");
-        const fade = document.getElementById("introFade");
-        const cue = document.getElementById("introCue");
-
-        if (!temple) return;
-
-        const DOOR_Y = 0.915;
-        const REVEAL_END = 0.6;
-        const ZOOM_SCALE = 4.6;
-        const START_CROP = 0.012;
-        const INTRO_LENGTH = 900;
-        const TAP_DURATION = 2800;
-        const TAP_TOLERANCE = 12;
-        const PERSPECTIVE = 1200;
-        const SKY_Z = -420;
-        const NAMES_Z = 70;
-        const CUE_Z = 45;
-        const SKY_COMP = (PERSPECTIVE + Math.abs(SKY_Z)) / PERSPECTIVE;
-        const NAMES_COMP = (PERSPECTIVE - NAMES_Z) / PERSPECTIVE;
-        const CUE_COMP = (PERSPECTIVE - CUE_Z) / PERSPECTIVE;
-        const SKY_BASE_SCALE = 1.1;
-        const TEMPLE_TILT = -3.5;
-
-        const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-        let metrics = {};
-        let targetProgress = 0;
-        let currentProgress = 0;
-        let done = false;
-        let autoPlaying = false;
-        let autoStartTime = 0;
-        let autoFrom = 0;
-        let tapStartX = 0;
-        let tapStartY = 0;
-        let tapMoved = false;
-
-        function clamp(v, min, max) { return Math.min(Math.max(v, min), max); }
-        function easeInOut(t) { return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
-
-        function measure() {
-          const vh = window.innerHeight;
-          const vw = window.innerWidth;
-          const h = temple.offsetHeight;
-          metrics.vh = vh; metrics.vw = vw; metrics.h = h;
-          metrics.startY = -h * START_CROP;
-          metrics.revealY = vh - h;
-          metrics.zoomY = vh * 0.5 - DOOR_Y * h;
-        }
+        let isDone = false;
 
         function finishIntro() {
-          if (done) return;
-          done = true;
+          if (isDone) return;
+          isDone = true;
           intro.classList.add("is-done");
           document.documentElement.classList.remove("intro-active");
           document.body.classList.remove("intro-active");
@@ -1646,148 +1618,31 @@
           window.dispatchEvent(new CustomEvent("intro:done"));
         }
 
-        function skipIntroImmediately() {
-          done = true;
-          intro.classList.add("is-done");
-          document.documentElement.classList.remove("intro-active");
-          document.body.classList.remove("intro-active");
-          document.body.classList.add("intro-done");
-          currentProgress = 1; targetProgress = 1;
-          window.dispatchEvent(new CustomEvent("intro:done"));
+        function openEnvelope() {
+          if (isDone || intro.classList.contains("is-opening")) return;
+          
+          // Start the smooth fade/zoom animation
+          intro.classList.add("is-opening");
+          
+          // Wait for the CSS transition to finish (1.2s) before hiding completely
+          setTimeout(finishIntro, 1200);
         }
 
-        function advance(delta) {
-          if (done || autoPlaying) return;
-          targetProgress = clamp(targetProgress + delta / INTRO_LENGTH, 0, 1);
-          if (targetProgress >= 1) finishIntro();
-        }
-
-        function startAutoEnter() {
-          if (done || autoPlaying) return;
-          if (currentProgress >= 0.999) { finishIntro(); return; }
-          autoPlaying = true;
-          autoFrom = currentProgress;
-          autoStartTime = performance.now();
-        }
-
-        function beginTap(x, y) { tapStartX = x; tapStartY = y; tapMoved = false; }
-        function moveTap(x, y) {
-          if (tapMoved) return;
-          if (Math.abs(x - tapStartX) > TAP_TOLERANCE || Math.abs(y - tapStartY) > TAP_TOLERANCE) tapMoved = true;
-        }
-        function endTap() { if (done || autoPlaying || tapMoved) return; startAutoEnter(); }
-
-        function render() {
-          if (autoPlaying) {
-            const t = clamp((performance.now() - autoStartTime) / TAP_DURATION, 0, 1);
-            const e = easeInOut(t);
-            currentProgress = autoFrom + (1 - autoFrom) * e;
-            targetProgress = currentProgress;
-            if (t >= 1) { autoPlaying = false; finishIntro(); }
-          } else {
-            currentProgress += (targetProgress - currentProgress) * 0.16;
-            if (Math.abs(targetProgress - currentProgress) < 0.0004) currentProgress = targetProgress;
-          }
-
-          const p = currentProgress;
-          let ty, scale;
-
-          if (p <= REVEAL_END) {
-            const t = easeInOut(p / REVEAL_END);
-            ty = metrics.startY + (metrics.revealY - metrics.startY) * t;
-            scale = 1;
-          } else {
-            const t = clamp((p - REVEAL_END) / (1 - REVEAL_END), 0, 1);
-            const e = easeInOut(t);
-            ty = metrics.revealY + (metrics.zoomY - metrics.revealY) * e;
-            scale = 1 + (ZOOM_SCALE - 1) * e;
-          }
-
-          const tilt = TEMPLE_TILT * (1 - easeInOut(clamp(p / 0.55, 0, 1)));
-
-          temple.style.transform =
-            "translate3d(-50%," + ty.toFixed(2) + "px,0) " +
-            "rotateX(" + tilt.toFixed(3) + "deg) " +
-            "scale(" + scale.toFixed(4) + ")";
-
-          if (sky) {
-            const sp = easeInOut(clamp(p, 0, 1));
-            const skyY = metrics.vh * 0.075 * sp;
-            const skyX = -metrics.vw * 0.014 * sp;
-            const skyScale = SKY_BASE_SCALE * SKY_COMP * (1 + 0.06 * sp);
-            sky.style.transform =
-              "translate3d(" + skyX.toFixed(2) + "px," + skyY.toFixed(2) + "px," + SKY_Z + "px) " +
-              "rotateX(" + (1.6 * (1 - sp)).toFixed(3) + "deg) " +
-              "scale(" + skyScale.toFixed(4) + ")";
-          }
-
-          if (names) {
-            const np = clamp(p / REVEAL_END, 0, 1);
-            const nE = easeInOut(np);
-            const nY = nE * metrics.vh * 0.34;
-            const nOpacity = 1 - clamp((p - 0.04) / 0.42, 0, 1);
-            const nZ = NAMES_Z * (1 - 0.55 * nE);
-            const nComp = (PERSPECTIVE - nZ) / PERSPECTIVE;
-            names.style.transform =
-              "translate3d(0," + nY.toFixed(2) + "px," + nZ.toFixed(1) + "px) " +
-              "scale(" + nComp.toFixed(4) + ")";
-            names.style.opacity = nOpacity.toFixed(3);
-          }
-
-          if (fade) {
-            const f = clamp((p - 0.86) / 0.14, 0, 1);
-            const fe = f * f;
-            fade.style.opacity = fe.toFixed(3);
-            fade.style.transform = "scale(" + (1 + 0.14 * fe).toFixed(4) + ")";
-          }
-
-          if (cue) {
-            const cp = autoPlaying ? 1 : clamp((p - 0.1) / 0.3, 0, 1);
-            cue.style.opacity = (1 - cp).toFixed(3);
-            cue.style.transform =
-              "translate3d(-50%," + (cp * 26).toFixed(2) + "px," + CUE_Z + "px) " +
-              "scale(" + CUE_COMP.toFixed(4) + ")";
-          }
-
-          window.requestAnimationFrame(render);
-        }
-
-        if (reduceMotion) { skipIntroImmediately(); return; }
-
-        measure();
-        render();
-
-        intro.addEventListener("touchstart", function (e) { if (done || autoPlaying) return; const t = e.touches[0]; beginTap(t.clientX, t.clientY); }, { passive: true });
-        intro.addEventListener("touchmove", function (e) { if (done || autoPlaying) return; const t = e.touches[0]; moveTap(t.clientX, t.clientY); }, { passive: true });
-        intro.addEventListener("touchend", function (e) { if (done || autoPlaying) return; if (e.changedTouches && e.changedTouches.length) { const t = e.changedTouches[0]; moveTap(t.clientX, t.clientY); } endTap(); }, { passive: true });
-        intro.addEventListener("touchcancel", function () { tapMoved = true; }, { passive: true });
-        intro.addEventListener("mousedown", function (e) { if (done || autoPlaying) return; beginTap(e.clientX, e.clientY); });
-        intro.addEventListener("mousemove", function (e) { if (done || autoPlaying || !e.buttons) return; moveTap(e.clientX, e.clientY); });
-        intro.addEventListener("click", function () { endTap(); });
-
-        window.addEventListener("wheel", function (e) { if (done) return; e.preventDefault(); advance(e.deltaY); }, { passive: false });
-
-        let lastTouchY = 0;
-        window.addEventListener("touchstart", function (e) { if (done) return; lastTouchY = e.touches[0].clientY; }, { passive: true });
-        window.addEventListener("touchmove", function (e) {
-          if (done) return;
-          e.preventDefault();
-          if (autoPlaying) return;
-          const currentY = e.touches[0].clientY;
-          const delta = lastTouchY - currentY;
-          advance(delta);
-          lastTouchY = currentY;
+        intro.addEventListener("click", openEnvelope);
+        intro.addEventListener("touchstart", function(e) {
+          // Prevent double-firing on mobile if click also fires
+          if (e.cancelable) e.preventDefault(); 
+          openEnvelope();
         }, { passive: false });
 
+        // Keyboard accessibility
         window.addEventListener("keydown", function (e) {
-          if (done || autoPlaying) return;
-          if (e.key === "Enter" || e.key === " " || e.key === "Spacebar") { e.preventDefault(); startAutoEnter(); }
-          else if (e.key === "ArrowDown" || e.key === "PageDown") { e.preventDefault(); advance(140); }
-          else if (e.key === "ArrowUp" || e.key === "PageUp") { e.preventDefault(); advance(-140); }
+          if (isDone || intro.classList.contains("is-opening")) return;
+          if (e.key === "Enter" || e.key === " " || e.key === "Spacebar") {
+            e.preventDefault();
+            openEnvelope();
+          }
         });
-
-        window.addEventListener("resize", function () { measure(); }, { passive: true });
-        window.addEventListener("orientationchange", function () { window.setTimeout(measure, 220); });
       })();
 
       /* =========================================================
