@@ -154,7 +154,7 @@
         left: 0;
         right: 0;
         z-index: 4;
-        padding: 60px 20px 0;
+        padding: 44px 20px 0;
         text-align: center;
         color: #2b3b47;
         text-shadow:
@@ -167,6 +167,53 @@
       .intro.is-opening .intro-names {
         opacity: 0;
         transform: translateY(-20px);
+      }
+
+      /* ---------- BLESSING (OM + SHRI GANESHAYA NAMAH) ---------- */
+
+      .intro-blessing {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 4px;
+        margin: 0 auto 16px;
+      }
+
+      .intro-om {
+        display: block;
+        font-family: "Noto Sans Devanagari", "Nirmala UI", "Mangal",
+          "Kohinoor Devanagari", Georgia, "Times New Roman", serif;
+        font-size: clamp(28px, 5.4vw, 44px);
+        font-weight: 400;
+        line-height: 1;
+        color: #c08a3e;
+        text-shadow:
+          0 2px 22px rgba(255, 255, 255, 0.9),
+          0 1px 4px rgba(255, 255, 255, 0.6);
+      }
+
+      .intro-blessing-text {
+        display: block;
+        font: 600 10px Arial, sans-serif;
+        letter-spacing: 0.3em;
+        text-transform: uppercase;
+        color: #2b3b47;
+        opacity: 0.72;
+        white-space: nowrap;
+      }
+
+      .intro-blessing-rule {
+        display: block;
+        width: 54px;
+        height: 1px;
+        margin-top: 8px;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          rgba(192, 138, 62, 0.75),
+          transparent
+        );
       }
 
       .intro-names-kicker {
@@ -276,7 +323,11 @@
       }
 
       @media (max-width: 700px) {
-        .intro-names { padding: 64px 16px 0; }
+        .intro-names { padding: 40px 16px 0; }
+        .intro-blessing { margin-bottom: 12px; gap: 3px; }
+        .intro-om { font-size: clamp(24px, 8vw, 32px); }
+        .intro-blessing-text { font-size: 8.5px; letter-spacing: 0.24em; }
+        .intro-blessing-rule { width: 42px; margin-top: 6px; }
         .intro-names-kicker { margin-bottom: 12px; font-size: 9px; letter-spacing: 0.28em; }
         .intro-names-date { margin-top: 12px; font-size: 12px; letter-spacing: 0.22em; }
         .intro-cue { bottom: calc(28px + env(safe-area-inset-bottom, 0px)); font-size: 14px; letter-spacing: 0.24em; }
@@ -1357,6 +1408,15 @@
       <img src="assets/envelopeimg.png" class="intro-envelope" alt="Wedding Envelope" />
 
       <div class="intro-names" id="introNames" aria-hidden="true">
+
+        <!-- ===== BLESSING: OM + SHRI GANESHAYA NAMAH ===== -->
+        <div class="intro-blessing">
+          <span class="intro-om">ॐ</span>
+          <span class="intro-blessing-text">Shri Ganeshaya Namah</span>
+          <span class="intro-blessing-rule"></span>
+        </div>
+        <!-- ===== END BLESSING ===== -->
+
         <div class="intro-names-kicker">Together with their families</div>
         <div class="intro-names-title">Midhun <span>❤️</span> Shinshila</div>
         <div class="intro-names-date">27 · 01 · 2027</div>
