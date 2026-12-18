@@ -964,11 +964,84 @@
       .demo-modal.active .demo-modal-content {
         transform: translateY(0) scale(1);
       }
+      /* Clip the embedded document's scrollbar without disabling scrolling. */
+      .demo-modal-viewport {
+        position: absolute;
+        inset: 0;
+        overflow: hidden;
+        --demo-scrollbar-gutter: 0px;
+        scrollbar-width: none;
+        -ms-overflow-style: none;
+      }
+      .demo-modal-viewport::-webkit-scrollbar {
+        display: none;
+        width: 0;
+        height: 0;
+      }
       .demo-modal iframe {
-        width: 100%;
+        width: calc(100% + var(--demo-scrollbar-gutter));
         height: 100%;
         border: none;
         display: block;
+        background: #fff;
+      }
+      .demo-modal-content.is-loading iframe {
+        visibility: hidden;
+      }
+      /* Lightweight loading screen, displayed only inside the phone. */
+      .demo-preview-loader {
+        position: absolute;
+        inset: 0;
+        z-index: 4;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 16px;
+        padding: 35px 24px;
+        text-align: center;
+        background: linear-gradient(145deg, #fffaf2, #fff, #fff5ed);
+        color: var(--primary-dark);
+      }
+      .demo-preview-loader[hidden] {
+        display: none;
+      }
+      .demo-preview-spinner {
+        width: 54px;
+        height: 54px;
+        border: 2px solid rgba(212, 175, 55, 0.3);
+        border-top-color: var(--primary);
+        border-right-color: var(--accent);
+        border-radius: 50%;
+        animation: demoPreviewSpin 0.9s linear infinite;
+      }
+      .demo-preview-loader[hidden] .demo-preview-spinner,
+      .demo-modal:not(.active) .demo-preview-spinner {
+        animation: none;
+      }
+      @keyframes demoPreviewSpin {
+        to { transform: rotate(360deg); }
+      }
+      .demo-preview-loading-title {
+        font-family: var(--font-head);
+        font-size: 22px;
+        font-weight: 600;
+        line-height: 1.3;
+      }
+      .demo-preview-status {
+        font-size: 12px;
+        color: var(--text-soft);
+        max-width: 220px;
+      }
+      .demo-preview-open {
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--primary);
+        text-decoration: underline;
+        text-underline-offset: 4px;
+      }
+      .demo-preview-open[hidden] {
+        display: none;
       }
       .demo-modal-close {
         position: absolute;
@@ -4583,7 +4656,7 @@
                     class="btn btn-outline"
                     onclick="
                       openDemo(
-                        'https://manikantaande24-bot.github.io/foreigntemp4.3/',
+                        'https://manikantaande24-bot.github.io/foreigntem4/',
                       )
                     "
                   >
@@ -5703,7 +5776,15 @@
       </button>
       <div class="demo-modal-content">
         <div class="demo-modal-notch"></div>
-        <iframe id="demoIframe" src="about:blank" title="Live Demo Preview"></iframe>
+        <div class="demo-modal-viewport" id="demoViewport">
+          <iframe id="demoIframe" src="about:blank" title="Live Demo Preview"></iframe>
+        </div>
+        <div class="demo-preview-loader" id="demoPreviewLoader" hidden>
+          <span class="demo-preview-spinner" aria-hidden="true"></span>
+          <div class="demo-preview-loading-title">Loading preview…</div>
+          <p class="demo-preview-status" id="demoPreviewStatus" role="status" aria-live="polite">Please wait while the invitation opens.</p>
+          <a class="demo-preview-open" id="demoPreviewOpen" target="_blank" rel="noopener" hidden>Open preview in a new tab</a>
+        </div>
       </div>
     </div>
 
@@ -5952,33 +6033,130 @@
 
       /* ---------- Demo Modal Logic ---------- */
       const demoModal = document.getElementById("demoModal");
-      const demoIframe = document.getElementById("demoIframe");
+      const demoViewport = document.getElementById("demoViewport");
+      const demoContent = demoModal.querySelector(".demo-modal-content");
+      const demoPreviewLoader = document.getElementById("demoPreviewLoader");
+      const demoPreviewStatus = document.getElementById("demoPreviewStatus");
+      const demoPreviewOpen = document.getElementById("demoPreviewOpen");
       const closeModalBtn = document.getElementById("closeModal");
 
+      let demoIframe = document.getElementById("demoIframe");
       let demoClearTimer;
+      let demoSlowTimer;
+      let demoRequest = 0;
+      let demoOriginalOverflow = "";
+
+      function getPreviewScrollbarGutter() {
+        // Standard scrollbars reserve space. Measure the browser's actual width.
+        const probe = document.createElement("div");
+        probe.style.cssText =
+          "position:absolute;left:-9999px;top:0;width:100px;height:100px;overflow:scroll;visibility:hidden;pointer-events:none;";
+        document.body.appendChild(probe);
+        const gutter = probe.offsetWidth - probe.clientWidth;
+        probe.remove();
+        // Overlay scrollbars reserve no space. Clip a small right-edge gutter
+        // on those browsers instead; touch scrolling still works.
+        return gutter || (window.matchMedia("(any-pointer: fine)").matches ? 12 : 6);
+      }
+
+      function hideEmbeddedScrollbar(frame) {
+        // A same-origin preview can hide its own scrollbar with no clipping.
+        // Cross-origin GitHub Pages previews require the clipped viewport.
+        try {
+          const doc = frame.contentDocument;
+          if (!doc || !doc.documentElement || !doc.head) return false;
+          if (!doc.getElementById("digi-preview-scrollbar-style")) {
+            const style = doc.createElement("style");
+            style.id = "digi-preview-scrollbar-style";
+            style.textContent = `
+              html, body {
+                scrollbar-width: none !important;
+                -ms-overflow-style: none !important;
+              }
+              html::-webkit-scrollbar, body::-webkit-scrollbar {
+                display: none !important;
+                width: 0 !important;
+                height: 0 !important;
+              }
+            `;
+            doc.head.appendChild(style);
+          }
+          return true;
+        } catch (_) {
+          return false;
+        }
+      }
+
+      function setDemoLoading(isLoading) {
+        demoContent.classList.toggle("is-loading", isLoading);
+        demoViewport.setAttribute("aria-busy", String(isLoading));
+        demoPreviewLoader.hidden = !isLoading;
+      }
+
       function openDemo(url) {
         clearTimeout(demoClearTimer);
-        demoIframe.src = url;
+        clearTimeout(demoSlowTimer);
+        const request = ++demoRequest;
+
+        if (!demoModal.classList.contains("active")) {
+          demoOriginalOverflow = document.body.style.overflow;
+        }
+
+        demoPreviewStatus.textContent = "Please wait while the invitation opens.";
+        demoPreviewOpen.href = url;
+        demoPreviewOpen.hidden = true;
+        demoViewport.style.setProperty("--demo-scrollbar-gutter", getPreviewScrollbarGutter() + "px");
+        setDemoLoading(true);
         demoModal.classList.add("active");
-        document.body.style.overflow = "hidden"; // Prevents background scrolling
+        document.body.style.overflow = "hidden";
+
+        // Use a fresh frame on every open so an older preview cannot hide
+        // the new preview's loader or continue playing in the background.
+        const frame = document.createElement("iframe");
+        frame.id = "demoIframe";
+        frame.title = "Live Demo Preview";
+        frame.addEventListener("load", () => {
+          if (request !== demoRequest || !demoModal.classList.contains("active")) return;
+          clearTimeout(demoSlowTimer);
+          const sameOrigin = hideEmbeddedScrollbar(frame);
+          demoViewport.style.setProperty("--demo-scrollbar-gutter", sameOrigin ? "0px" : getPreviewScrollbarGutter() + "px");
+          setDemoLoading(false);
+        });
+        frame.src = url;
+        demoIframe.replaceWith(frame);
+        demoIframe = frame;
+
+        // Give visitors a useful alternative on slow or stalled connections.
+        demoSlowTimer = setTimeout(() => {
+          if (request !== demoRequest || !demoModal.classList.contains("active")) return;
+          demoPreviewStatus.textContent = "Taking a little longer than usual…";
+          demoPreviewOpen.hidden = false;
+        }, 12000);
       }
 
       function closeDemo() {
-        demoModal.classList.remove("active");
-        document.body.style.overflow = "";
-        // Small timeout to wait for fade-out animation before clearing src
+        if (!demoModal.classList.contains("active")) return;
+        const request = ++demoRequest;
+        clearTimeout(demoSlowTimer);
         clearTimeout(demoClearTimer);
+        demoModal.classList.remove("active");
+        document.body.style.overflow = demoOriginalOverflow;
+        // Clear after the existing fade-out, unless another preview opens.
         demoClearTimer = setTimeout(() => {
+          if (request !== demoRequest) return;
           demoIframe.src = "about:blank";
+          setDemoLoading(false);
+          demoPreviewOpen.hidden = true;
         }, 300);
       }
 
       closeModalBtn.addEventListener("click", closeDemo);
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape") closeDemo();
+      });
       demoModal.addEventListener("click", (e) => {
-        // If the user clicks the dark background outside the phone, close the modal
-        if (e.target === demoModal) {
-          closeDemo();
-        }
+        // Clicking the background outside the phone closes the preview.
+        if (e.target === demoModal) closeDemo();
       });
 
       /* ---------- Hero Phone Mockup Auto-Slider ---------- */
