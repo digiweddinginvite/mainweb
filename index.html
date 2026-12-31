@@ -3374,7 +3374,76 @@
       }
     
 .offscreen-animation, .offscreen-animation::before, .offscreen-animation::after, .offscreen-animation > i { animation-play-state: paused !important; }
-</style>
+
+      /* New Year 2027 · lightweight, decorative artwork only */
+      html.ny27 {
+        --ny-spark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' xmlns:xlink='http://www.w3.org/1999/xlink' viewBox='0 0 24 20' width='24' height='20' preserveAspectRatio='none'%3E%3Cpath fill='%23ce9839' d='M10 1Q11 9 17 10Q11 11 10 19Q9 11 3 10Q9 9 10 1M20 0Q20 4 23.5 4Q20 4 20 8Q20 4 16 4Q20 4 20 0'/%3E%3Ccircle cx='19' cy='15' r='1.4' fill='%23ce9839'/%3E%3C/svg%3E");
+        --ny-burst: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' xmlns:xlink='http://www.w3.org/1999/xlink' viewBox='0 0 150 132' width='150' height='132' preserveAspectRatio='none'%3E%3Cdefs%3E%3Cg id='ray' stroke-linecap='round' fill='none'%3E%3Cpath stroke='%23daa343' stroke-width='1.6' d='M0 -14V-39M0 -46V-48M8 -20L13 -31'/%3E%3Cpath stroke='%23e4987b' stroke-width='2.4' d='M15 -36l.5 -1'/%3E%3C/g%3E%3Cg id='burst'%3E%3Cuse xlink:href='%23ray' transform='rotate(0)'/%3E%3Cuse xlink:href='%23ray' transform='rotate(45)'/%3E%3Cuse xlink:href='%23ray' transform='rotate(90)'/%3E%3Cuse xlink:href='%23ray' transform='rotate(135)'/%3E%3Cuse xlink:href='%23ray' transform='rotate(180)'/%3E%3Cuse xlink:href='%23ray' transform='rotate(225)'/%3E%3Cuse xlink:href='%23ray' transform='rotate(270)'/%3E%3Cuse xlink:href='%23ray' transform='rotate(315)'/%3E%3Cpath fill='%23e1b655' d='M0 -11Q1 -1 8 0Q1 1 0 11Q-1 1 -8 0Q-1 -1 0 -11'/%3E%3C/g%3E%3C/defs%3E%3Cuse xlink:href='%23burst' x='58' y='56'/%3E%3Cuse xlink:href='%23burst' transform='translate(119 100) scale(.56)'/%3E%3Cg fill='%23d19945'%3E%3Ccircle cx='117' cy='29' r='2'/%3E%3Ccircle cx='62' cy='120' r='1.7'/%3E%3Ccircle cx='16' cy='100' r='2'/%3E%3Cpath d='M123 42q1 8 7 9q-6 1 -7 9q-1 -8 -7 -9q6 -1 7 -9M35 103q1 6 5 7q-4 1 -5 7q-1 -6 -5 -7q4 -1 5 -7'/%3E%3C/g%3E%3C/svg%3E");
+      }
+      .ny27 .navbar::before {
+        content: "";
+        position: absolute;
+        inset: calc(100% - 6px) 0 auto;
+        height: 36px;
+        pointer-events: none;
+        --ny-wire: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' xmlns:xlink='http://www.w3.org/1999/xlink' viewBox='0 0 210 36' width='210' height='36' preserveAspectRatio='none'%3E%3Cdefs%3E%3CradialGradient id='glass' cx='.37' cy='.37' r='.68'%3E%3Cstop stop-color='%23fff' stop-opacity='.92'/%3E%3Cstop offset='.65' stop-color='%23fff' stop-opacity='0'/%3E%3Cstop offset='1' stop-color='%235a1825' stop-opacity='.18'/%3E%3C/radialGradient%3E%3Cg id='lamp'%3E%3Ccircle cy='10' r='11' fill='currentColor' opacity='.09'/%3E%3Ccircle cy='10' r='8' fill='currentColor' opacity='.14'/%3E%3Cellipse cy='10' rx='4.4' ry='6.6' fill='currentColor'/%3E%3Cellipse cy='10' rx='4.4' ry='6.6' fill='url(%23glass)'/%3E%3Cpath d='M0 0V3' stroke='%2359423b' stroke-width='1.5'/%3E%3Crect x='-2.7' y='2' width='5.4' height='3.5' rx='1' fill='%2359423b'/%3E%3Cpath stroke='%23d8b470' d='M-2 4.5H2'/%3E%3C/g%3E%3C/defs%3E%3Cpath d='M0 1Q105 29 210 1' stroke='%23614c42' stroke-width='1.45' fill='none'/%3E%3Cuse xlink:href='%23lamp' color='%23fa4168' transform='translate(17.5 5.3) rotate(12)'/%3E%3Cuse xlink:href='%23lamp' color='%23ffb100' transform='translate(52.5 11.5) rotate(7)'/%3E%3Cuse xlink:href='%23lamp' color='%2300b795' transform='translate(87.5 14.6) rotate(3)'/%3E%3Cuse xlink:href='%23lamp' color='%23468aff' transform='translate(122.5 14.6) rotate(-4)'/%3E%3Cuse xlink:href='%23lamp' color='%23b162ef' transform='translate(157.5 11.5) rotate(-8)'/%3E%3Cuse xlink:href='%23lamp' color='%23ff7635' transform='translate(192.5 5.3) rotate(-12)'/%3E%3C/svg%3E");
+        background: var(--ny-wire) center top / 210px 36px repeat-x;
+      }
+      .ny27 .navbar.scrolled::before {
+        background-image: var(--ny-wire), linear-gradient(#fff, #ffffffd9 50%, transparent);
+      }
+      .ny27 .eyebrow::before, .ny27 .ny-greeting::before, .ny27 .ny-greeting::after {
+        content: "";
+        flex: none;
+        width: 24px;
+        height: 20px;
+        background: var(--ny-spark) center / contain no-repeat;
+      }
+      .ny27 .ny-greeting {
+        color: #fff1cf;
+        font: 600 clamp(17px, 3vw, 23px)/1.2 var(--font-head);
+        letter-spacing: .5px;
+        gap: 12px;
+        background: linear-gradient(100deg, #460819, #810427, #460819);
+      }
+      .ny27 .ny-greeting::after { transform: scaleX(-1); }
+      .ny27 .hero::before, .ny27 .final-cta::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        background: var(--ny-burst) left -28px top calc(120px + var(--offer-bar-height)) / clamp(84px, 10vw, 158px) auto no-repeat,
+                    var(--ny-burst) right 2% top calc(150px + var(--offer-bar-height)) / clamp(94px, 13vw, 210px) auto no-repeat;
+        opacity: .54;
+      }
+      .ny27 .final-cta::after {
+        background-position: left 2% bottom 6%, right 2% top 6%;
+        opacity: .8;
+      }
+      .ny27 .final-cta .container { z-index: 1; }
+      .ny27 footer {
+        border-top: 1px solid #c69746;
+        background: var(--ny-spark) center 24px / 24px 20px no-repeat, #211619;
+      }
+      .ny27 main > section[id]:not(.hero) { scroll-margin-top: 94px; }
+      @media (max-width: 1400px) {
+        .ny27 .hero::before { background-position: left -65px bottom 8%, right -2% top calc(108px + var(--offer-bar-height)); opacity: .38; }
+        .ny27 .final-cta::after { background-position: left -2% bottom -24px, right -2% top -34px; opacity: .48; }
+      }
+      /* Allow space for the wire when the desktop navigation is narrow. */
+      @media (min-width: 901px) and (max-width: 1160px) {
+        .ny27 .nav-links { gap: clamp(9px, calc(7vw - 54px), 26px); }
+        .ny27 .nav-links a { font-size: clamp(12.5px, 1.35vw, 14.5px); }
+        .ny27 .logo { font-size: clamp(19px, 2.1vw, 24px); }
+        .ny27 .hero { padding-top: calc(136px + var(--offer-bar-height)); }
+      }
+      @media (max-width: 900px) {
+        .ny27 .navbar::before { background-size: 186px 31px, 100% 100%; height: 31px; }
+        .ny27 .nav-links.open { z-index: 1; }
+        .ny27 .hero::before { background-position: left -30px bottom 10px, right -18px top calc(86px + var(--offer-bar-height)); }
+        .ny27 .final-cta::after { background-position: left -24px bottom -40px, right -24px top -48px; }
+      }
+    </style>
 
     <script type="application/ld+json">
       {
@@ -3662,6 +3731,59 @@
         </div>
         <a class="offer-cta" href="#demo"><span class="offer-desktop">Book now before the offer ends!</span><span class="offer-mobile">Book Now</span></a>
       </aside>
+      <div class="year-end-offer ny-greeting" id="nyGreeting" role="status" hidden>Happy New Year 2027!</div>
+      <script>
+        (() => {
+          const root = document.documentElement;
+          const offer = document.getElementById('yearEndOffer');
+          const greeting = document.getElementById('nyGreeting');
+          const fields = ['offerDays', 'offerHours', 'offerMinutes', 'offerSeconds'].map(id => document.getElementById(id));
+          // Midnight in India, independent of each visitor's time zone.
+          const newYear = Date.parse('2027-01-01T00:00:00+05:30');
+          const finish = Date.parse('2027-01-03T00:00:00+05:30');
+          let timer, current;
+          const observer = 'ResizeObserver' in window ? new ResizeObserver(syncHeight) : null;
+
+          function syncHeight() {
+            root.style.setProperty('--offer-bar-height', (current ? current.offsetHeight : 0) + 'px');
+          }
+          function update() {
+            clearTimeout(timer);
+            const now = Date.now();
+            const next = now < newYear ? offer : now < finish ? greeting : null;
+            if (current !== next) {
+              current = next;
+              offer.hidden = current !== offer;
+              greeting.hidden = current !== greeting;
+              root.classList.toggle('ny27', !!current);
+              if (observer) {
+                observer.disconnect();
+                if (current) observer.observe(current);
+              }
+              syncHeight();
+            }
+            if (!current || document.hidden) return;
+            if (current === greeting) {
+              timer = setTimeout(update, finish - now);
+              return;
+            }
+            const seconds = Math.ceil((newYear - now) / 1000);
+            const values = [Math.floor(seconds / 86400), Math.floor(seconds / 3600) % 24, Math.floor(seconds / 60) % 60, seconds % 60];
+            fields.forEach((field, i) => {
+              const value = String(values[i]).padStart(2, '0');
+              if (field.textContent !== value) field.textContent = value;
+            });
+            timer = setTimeout(update, (newYear - now - 1) % 1000 + 1);
+          }
+          update();
+          document.addEventListener('visibilitychange', update);
+          window.addEventListener('pageshow', update);
+          if (!observer) {
+            window.addEventListener('resize', syncHeight, { passive: true });
+            if (document.fonts) document.fonts.ready.then(syncHeight);
+          }
+        })();
+      </script>
       <header class="navbar" id="navbar" aria-label="Primary navigation">
         <div class="container nav-inner">
           <a href="#home" class="logo" aria-label="Digi Wedding Invite home"
@@ -4032,7 +4154,7 @@
                     class="btn btn-outline"
                     onclick="
                       openDemo(
-                        'https://www.digiweddinginvite.in/InvitationWesbite1/',
+                        'https://manikantaande24-bot.github.io/website1/',
                       )
                     "
                   >
@@ -4081,7 +4203,7 @@
                     class="btn btn-outline"
                     onclick="
                       openDemo(
-                        'https://www.digiweddinginvite.in/InvitationWesbite2/',
+                        'https://manikantaande24-bot.github.io/website2/',
                       )
                     "
                   >
@@ -4144,7 +4266,7 @@
                     class="btn btn-outline"
                     onclick="
                       openDemo(
-                        'https://www.digiweddinginvite.in/InvitationWesbite3/',
+                        'https://manikantaande24-bot.github.io/website3/',
                       )
                     "
                   >
@@ -4192,7 +4314,7 @@
                   <button
                     class="btn btn-outline"
                     onclick="
-                      openDemo('https://www.digiweddinginvite.in/InvitationWesbite4/')
+                      openDemo('https://manikantaande24-bot.github.io/website4/')
                     "
                   >
                     View Demo
@@ -4292,7 +4414,7 @@
                     class="btn btn-outline"
                     onclick="
                       openDemo(
-                        'https://www.digiweddinginvite.in/InvitationWesbite6/',
+                        'https://manikantaande24-bot.github.io/website6/',
                       )
                     "
                   >
@@ -4703,7 +4825,7 @@
                     class="btn btn-outline"
                     onclick="
                       openDemo(
-                        'https://www.digiweddinginvite.in/InvitationWesbite14/',
+                        'https://manikantaande24-bot.github.io/website7/',
                       )
                     "
                   >
@@ -6435,35 +6557,5 @@
       })();
     </script>
 
-    <script>
-      (() => {
-        const bar = document.getElementById('yearEndOffer');
-        // Offer ends after December 31, 2026, in Indian Standard Time.
-        const deadline = Date.parse('2027-01-01T00:00:00+05:30');
-        const fields = ['offerDays', 'offerHours', 'offerMinutes', 'offerSeconds'].map(id => document.getElementById(id));
-        let timer;
-        function syncHeight() {
-          const height = bar.hidden ? '0px' : bar.offsetHeight + 'px';
-          if (document.documentElement.style.getPropertyValue('--offer-bar-height') !== height) document.documentElement.style.setProperty('--offer-bar-height', height);
-        }
-        function update() {
-          const remaining = Math.max(0, Math.ceil((deadline - Date.now()) / 1000));
-          if (remaining === 0) {
-            bar.hidden = true;
-            syncHeight();
-            clearInterval(timer);
-            return;
-          }
-          const values = [Math.floor(remaining / 86400), Math.floor(remaining / 3600) % 24, Math.floor(remaining / 60) % 60, remaining % 60];
-          fields.forEach((field, i) => { const value = String(values[i]).padStart(2, '0'); if (field.textContent !== value) field.textContent = value; });
-        }
-        update();
-        syncHeight();
-        if (!bar.hidden) timer = setInterval(update, 1000);
-        window.addEventListener('resize', syncHeight, { passive: true });
-        if ('ResizeObserver' in window) new ResizeObserver(syncHeight).observe(bar);
-        if (document.fonts) document.fonts.ready.then(syncHeight);
-      })();
-    </script>
   </body>
 </html>
