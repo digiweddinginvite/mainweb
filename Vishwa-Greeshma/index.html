@@ -1796,6 +1796,66 @@ footer::before {
 .no-art.muhurtham { background: linear-gradient(#fff5e1, #ffebc9); }
 .no-art .muhurtham-content, .no-art .venue-content { position: relative; bottom: auto; margin: 0; }
 .no-art .venue-content { transform: none !important; }
+
+/* RSVP — scoped to the new section */
+.rsvp-section {
+  padding: 64px 18px 28px;
+  background: linear-gradient(135deg, #fff5e1, #fdf1dc);
+}
+.rsvp-card {
+  box-sizing: border-box;
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 32px 28px;
+  border: 1px solid #d4af67;
+  border-radius: 20px;
+  background: #fffaf0;
+  box-shadow: 0 10px 34px rgba(90,62,27,.10);
+}
+.rsvp-card h2 { margin: 0 0 6px; font-size: 2.5rem; }
+.rsvp-card .rsvp-intro { margin: 0 0 24px; font-size: 1.15rem; }
+.rsvp-form { text-align: left; display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 16px; }
+.rsvp-field { min-width: 0; display: flex; flex-direction: column; gap: 6px; }
+.rsvp-wide { grid-column: 1 / -1; }
+.rsvp-form label, .rsvp-form legend { font-weight: 700; font-size: 1.07rem; }
+.rsvp-form input:not([type="radio"]):not([type="hidden"]) {
+  box-sizing: border-box; width: 100%; min-width: 0;
+  border: 1px solid #d8bc8c; border-radius: 9px;
+  padding: 12px 13px; color: #5a3e1b; background: #fff;
+  font-family: Poppins, sans-serif; font-size: 16px; line-height: 1.4;
+}
+.rsvp-form input:focus-visible, .rsvp-form button:focus-visible {
+  outline: 2px solid #8b0000; outline-offset: 3px;
+}
+.rsvp-side { border: 0; margin: 0; padding: 0; min-width: 0; }
+.rsvp-side legend { margin: 0 0 9px; padding: 0; }
+.rsvp-options { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; }
+.rsvp-options label {
+  display: flex; align-items: center; gap: 8px; min-height: 46px;
+  box-sizing: border-box; padding: 10px; border: 1px solid #d8bc8c;
+  border-radius: 9px; background: white; cursor: pointer;
+}
+.rsvp-options input { accent-color: #8b0000; flex-shrink: 0; margin: 0; width: 18px; height: 18px; }
+.rsvp-options label:has(input:checked) { background: #fff0dd; border-color: #8b0000; }
+.rsvp-submit {
+  width: 100%; box-sizing: border-box; padding: 14px 16px;
+  border: 1px solid #b99142; border-radius: 10px; background: #8b0000;
+  color: #fff; font: 700 1.25rem 'Cormorant Garamond', serif;
+  cursor: pointer; letter-spacing: .4px;
+}
+.rsvp-submit:disabled { opacity: .65; cursor: wait; }
+.rsvp-note, .rsvp-status { font: .83rem/1.5 Poppins, sans-serif; margin: 0; text-align: center; }
+.rsvp-status:empty { display: none; }
+.rsvp-status[data-state="error"] { color: #8b0000; }
+.rsvp-status[data-state="success"] { color: #25643b; }
+.rsvp-honeypot { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+@media (max-width: 576px) {
+  .rsvp-section { padding: 48px 15px 18px; }
+  .rsvp-card { padding: 25px 17px; }
+  .rsvp-card h2 { font-size: 2rem; }
+  .rsvp-form { grid-template-columns: minmax(0,1fr); gap: 13px; }
+}
+@media (max-width: 350px) { .rsvp-options { grid-template-columns: 1fr; } }
 </style>
 
 </head>
@@ -1861,7 +1921,7 @@ footer::before {
 <!-- INVITED BY / PARENTS SECTION -->
 <section class="parents-section reveal">
 
-  <h2 class="parents-title">With Our Parent’s Blessings</h2>
+  <h2 class="parents-title">With Our Parents’ Blessings</h2>
   <div class="parents-heading-rule"></div>
 
   <div class="parents-wrapper">
@@ -1944,6 +2004,65 @@ footer::before {
 
 <!-- GALLERY -->
 
+<section class="gallery-section">
+  <h2 class="gallery-title reveal">Our Moments</h2>
+
+  <div class="carousel reveal">
+
+    <div class="carousel-track">
+     <img alt="" src="assests/hinducouple1.png">
+<img alt="" src="assests/hinducouple2.png">
+
+    </div>
+
+    <!-- Dots -->
+    <div class="carousel-dots"></div>
+
+  </div>
+</section>
+
+<!-- RSVP -->
+<section class="rsvp-section" id="rsvp" aria-labelledby="rsvp-title">
+  <div class="rsvp-card">
+    <h2 id="rsvp-title">RSVP</h2>
+    <p class="rsvp-intro">Kindly confirm your presence.</p>
+    <form class="rsvp-form" id="wedding-rsvp-form" method="post" target="wedding-rsvp-response">
+      <div class="rsvp-field rsvp-wide">
+        <label for="rsvp-name">Name</label>
+        <input id="rsvp-name" name="name" type="text" autocomplete="name" maxlength="100" required placeholder="Your full name">
+      </div>
+      <div class="rsvp-field">
+        <label for="rsvp-email">E-mail</label>
+        <input id="rsvp-email" name="email" type="email" autocomplete="email" maxlength="254" required placeholder="Your email address">
+      </div>
+      <div class="rsvp-field">
+        <label for="rsvp-mobile">Mobile Number</label>
+        <input id="rsvp-mobile" name="mobile" type="tel" autocomplete="tel" maxlength="25" required placeholder="+1 or +91">
+      </div>
+      <div class="rsvp-field rsvp-wide">
+        <label for="rsvp-count">Count (including you)</label>
+        <input id="rsvp-count" name="count" type="number" inputmode="numeric" min="1" max="100" step="1" required placeholder="Number of guests">
+      </div>
+      <fieldset class="rsvp-side rsvp-wide">
+        <legend>From which side?</legend>
+        <div class="rsvp-options">
+          <label><input type="radio" name="side" value="Bride" required> Bride</label>
+          <label><input type="radio" name="side" value="Bridegroom" required> Bridegroom</label>
+        </div>
+      </fieldset>
+      <div class="rsvp-honeypot" aria-hidden="true">
+        <label for="rsvp-website">Leave this blank</label>
+        <input id="rsvp-website" name="website" type="text" tabindex="-1" autocomplete="off">
+      </div>
+      <input name="requestId" type="hidden">
+      <input name="replyOrigin" type="hidden">
+      <p class="rsvp-note rsvp-wide">Your details will be shared with the wedding organizers for guest planning.</p>
+      <button class="rsvp-submit rsvp-wide" type="submit">Confirm RSVP</button>
+      <p class="rsvp-status rsvp-wide" id="rsvp-status" role="status" aria-live="polite"></p>
+    </form>
+    <iframe name="wedding-rsvp-response" title="RSVP submission response" hidden></iframe>
+  </div>
+</section>
 
 <!-- COUNTDOWN PREMIUM -->
 <section class="countdown-section">
@@ -2726,5 +2845,76 @@ function setupCarousel(slides) {
 }
 </script>
 
+
+<script>
+(() => {
+  // Paste the deployed Google Apps Script web app /exec URL here.
+  const RSVP_WEB_APP_URL = "AKfycbzL04KvmFhu_o7_T2Ax9_TX5ZOBTR5Euha0pHxw04gqqCjymPhacRPdzvYzGtbCsrgw";
+  const form = document.getElementById("wedding-rsvp-form");
+  const button = form.querySelector('button[type="submit"]');
+  const status = document.getElementById("rsvp-status");
+  let request = null;
+  let pending = false;
+  let timeout;
+  const show = (message, state) => {
+    status.textContent = message;
+    status.dataset.state = state;
+  };
+  const finish = () => { clearTimeout(timeout); pending = false; button.disabled = false; button.textContent = "Confirm RSVP"; };
+  const pauseAutoScroll = () => {
+    if (typeof smoothAutoScroll !== "undefined") smoothAutoScroll.stop();
+  };
+  form.addEventListener("focusin", pauseAutoScroll);
+  form.addEventListener("pointerdown", pauseAutoScroll);
+  form.addEventListener("submit", event => {
+    event.preventDefault();
+    pauseAutoScroll();
+    if (pending) return;
+    if (!/^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec$/.test(RSVP_WEB_APP_URL)) {
+      show("RSVP is not connected yet. Please contact the wedding organizers.", "error");
+      return;
+    }
+    const phone = form.elements.mobile.value.trim();
+    if (!/^[+\d][\d\s().-]*$/.test(phone) || phone.replace(/\D/g,"").length < 7 || phone.replace(/\D/g,"").length > 15) {
+      show("Please enter a valid mobile number, including country code if applicable.", "error");
+      form.elements.mobile.focus();
+      return;
+    }
+    const signature = JSON.stringify(["name","email","mobile","count","side"].map(key => form.elements[key].value.trim()));
+    if (!request || request.signature !== signature) {
+      const id = typeof crypto.randomUUID === "function" ? crypto.randomUUID() :
+        Array.from(crypto.getRandomValues(new Uint8Array(16)), n => n.toString(16).padStart(2,"0")).join("");
+      request = {id, signature};
+    }
+    form.elements.requestId.value = request.id;
+    form.elements.replyOrigin.value = location.origin;
+    form.action = RSVP_WEB_APP_URL;
+    pending = true;
+    button.disabled = true;
+    button.textContent = "Submitting…";
+    show("Sending your RSVP…", "pending");
+    // A real form POST avoids cross-origin fetch restrictions. The backend sends
+    // a confirmed result back from its hidden response frame.
+    HTMLFormElement.prototype.submit.call(form);
+    timeout = setTimeout(() => {
+      finish();
+      show("Confirmation not received. Please try again; the same submission will not be counted twice.", "error");
+    }, 45000);
+  });
+  window.addEventListener("message", event => {
+    if (!request || !/^https:\/\/(?:script\.google\.com|(?:[a-z0-9-]+\.)*googleusercontent\.com)$/.test(event.origin)) return;
+    const data = event.data;
+    if (!data || data.type !== "wedding-rsvp-result" || data.requestId !== request.id) return;
+    finish();
+    if (data.ok === true) {
+      form.reset();
+      request = null;
+      show("Thank you! Your RSVP has been confirmed.", "success");
+    } else {
+      show(data.message || "Unable to save your RSVP. Please try again.", "error");
+    }
+  });
+})();
+</script>
 </body>
 </html>
