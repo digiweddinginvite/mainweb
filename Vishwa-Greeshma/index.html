@@ -2922,6 +2922,13 @@ function setupCarousel(slides) {
       show(data.message || "Unable to save your response. Please try again.", "error");
     }
   });
+  <script>
+const rsvpForm = document.getElementById("wedding-rsvp-form");
+
+rsvpForm.querySelectorAll("input").forEach(input => {
+  input.required = ["name", "mobile", "count"].includes(input.name);
+});
+</script>
 })();
 </script>
 </body>
