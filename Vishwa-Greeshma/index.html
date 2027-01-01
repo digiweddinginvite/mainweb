@@ -4,12 +4,37 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Vishwa Chaitanya &amp; Greeshma | Wedding Invitation</title>
+<title>Greeshma &amp; Vishwa Chaitanya | Wedding Invitation</title>
 
 <!-- Google Font -->
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Poppins&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;700&display=swap" rel="stylesheet">
 <style>
+/* Match tap, text selection and keyboard focus to the invitation. */
+*, *::before, *::after {
+  -webkit-tap-highlight-color: transparent;
+}
+::selection {
+  background: #f5dca8;
+  color: #5a2517;
+}
+:focus-visible {
+  outline: 2px solid #8b0000;
+  outline-offset: 3px;
+}
+.intro-screen:focus-visible {
+  outline-color: #f5dca8;
+  outline-offset: -6px;
+}
+input {
+  accent-color: #8b0000;
+  caret-color: #8b0000;
+}
+.rsvp-form input:-webkit-autofill {
+  -webkit-text-fill-color: #5a3e1b;
+  box-shadow: inset 0 0 0 1000px #fffaf0;
+}
+
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 0;
@@ -1598,7 +1623,6 @@ footer::before {
 
   cursor: pointer;
   user-select: none;
-  -webkit-tap-highlight-color: transparent;
 
   opacity: 0;
   transform: translateY(14px) scale(0.9);
@@ -1812,7 +1836,7 @@ footer::before {
   background: #fffaf0;
   box-shadow: 0 10px 34px rgba(90,62,27,.10);
 }
-.rsvp-card h2 { margin: 0 0 6px; font-size: 2.5rem; }
+.rsvp-card h2 { margin: 0 0 6px; font-size: 2.5rem; line-height: 1.15; text-wrap: balance; }
 .rsvp-card .rsvp-intro { margin: 0 0 24px; font-size: 1.15rem; }
 .rsvp-form { text-align: left; display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 16px; }
 .rsvp-field { min-width: 0; display: flex; flex-direction: column; gap: 6px; }
@@ -1852,7 +1876,7 @@ footer::before {
 @media (max-width: 576px) {
   .rsvp-section { padding: 48px 15px 18px; }
   .rsvp-card { padding: 25px 17px; }
-  .rsvp-card h2 { font-size: 2rem; }
+  .rsvp-card h2 { font-size: clamp(1.65rem, 8vw, 2rem); }
   .rsvp-form { grid-template-columns: minmax(0,1fr); gap: 13px; }
 }
 @media (max-width: 350px) { .rsvp-options { grid-template-columns: 1fr; } }
@@ -1865,7 +1889,7 @@ footer::before {
 <section class="hero">
 
   <div class="intro-screen" id="intro" role="button" tabindex="0" aria-label="Open wedding invitation">
-  <p class="intro-heading">Vishwa Chaitanya<br><i>&amp;</i><br>Greeshma</p>
+  <p class="intro-heading">Greeshma<br><i>&amp;</i><br>Vishwa Chaitanya</p>
 
   <img alt="" src="assests/goddesshand2.png" class="hand goddess">
   <img alt="" src="assests/godhand1.png" class="hand god">
@@ -1881,7 +1905,7 @@ footer::before {
 <div class="layer layer3"></div>
   <!-- TEXT -->
   <div class="hero-text">
-    <h1>Vishwa&nbsp;Chaitanya <em>&amp;</em> Greeshma</h1>
+    <h1>Greeshma <em>&amp;</em> Vishwa&nbsp;Chaitanya</h1>
     <p>We invite you to celebrate our wedding</p>
   </div>
 
@@ -1928,16 +1952,16 @@ footer::before {
 
     <div class="parent-side">
       <div class="parent-mark" aria-hidden="true">❦</div>
-      <h3>Vishwa Chaitanya</h3>
-      <p class="label">Son of</p>
-      <p class="family">M Krishna <span>&amp;</span> Padmaja</p>
+      <h3>Greeshma</h3>
+      <p class="label">Daughter of</p>
+      <p class="family">T. Satyanarayana <span>&amp;</span> Madhuri</p>
     </div>
 
     <div class="parent-side">
       <div class="parent-mark" aria-hidden="true">❦</div>
-      <h3>Greeshma</h3>
-      <p class="label">Daughter of</p>
-      <p class="family">T. Satyanarayana <span>&amp;</span> Madhuri</p>
+      <h3>Vishwa Chaitanya</h3>
+      <p class="label">Son of</p>
+      <p class="family">M Krishna <span>&amp;</span> Padmaja</p>
     </div>
 
   </div>
@@ -1993,7 +2017,7 @@ footer::before {
   <p class="temple-name">Shirdi Sai Temple</p>
   <p>99 Shirdi Way, Groton, MA</p>
   <div class="m-divider" aria-hidden="true"></div>
-  <p>Reception at <strong>Bayaja Hall</strong></p>
+  <p>Marriage at <strong>Bayaja Hall</strong></p>
   <a href="https://www.google.com/maps/search/?api=1&amp;query=Shirdi%20Sai%20Temple%2C%2099%20Shirdi%20Way%2C%20Groton%2C%20MA"
      target="_blank" rel="noopener noreferrer"
      class="map-btn">
@@ -2006,7 +2030,7 @@ footer::before {
 <!-- RSVP -->
 <section class="rsvp-section" id="rsvp" aria-labelledby="rsvp-title">
   <div class="rsvp-card">
-    <h2 id="rsvp-title">RSVP</h2>
+    <h2 id="rsvp-title">Join us in the Celebration</h2>
     <p class="rsvp-intro">Kindly confirm your presence.</p>
     <form class="rsvp-form" id="wedding-rsvp-form" method="post" target="wedding-rsvp-response">
       <div class="rsvp-field rsvp-wide">
@@ -2039,10 +2063,10 @@ footer::before {
       <input name="requestId" type="hidden">
       <input name="replyOrigin" type="hidden">
 
-      <button class="rsvp-submit rsvp-wide" type="submit">Confirm RSVP</button>
+      <button class="rsvp-submit rsvp-wide" type="submit">Send Response</button>
       <p class="rsvp-status rsvp-wide" id="rsvp-status" role="status" aria-live="polite"></p>
     </form>
-    <iframe name="wedding-rsvp-response" title="RSVP submission response" hidden></iframe>
+    <iframe name="wedding-rsvp-response" title="Wedding attendance response" hidden></iframe>
   </div>
 </section>
 
@@ -2089,7 +2113,7 @@ footer::before {
 
     <p class="footer-love">With Love,</p>
 
-    <h2 class="footer-names">Vishwa&nbsp;Chaitanya <em>&amp;</em> Greeshma</h2>
+    <h2 class="footer-names">Greeshma <em>&amp;</em> Vishwa&nbsp;Chaitanya</h2>
   </div>
 </footer>
 
@@ -2744,7 +2768,8 @@ window.addEventListener("scroll", revealOnScroll);
   Promise.all(slides.map(img => img.decode().catch(() => img.remove()))).then(() => {
     const available = slides.filter(img => img.isConnected);
     if (!available.length) {
-      document.querySelector('.gallery-section').hidden = true;
+      const gallery = document.querySelector('.gallery-section');
+      if (gallery) gallery.hidden = true;
       return;
     }
     if (available.length > 1) setupCarousel(available);
@@ -2834,6 +2859,7 @@ function setupCarousel(slides) {
   const RSVP_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbxHg4NNAtQdUtsgd_kyQ5zC98i_CoAmeHUvzrQHWMwJVkegSIz5XZ_zMzSILLYhSWCQ/exec";
   const form = document.getElementById("wedding-rsvp-form");
   const button = form.querySelector('button[type="submit"]');
+  const submitLabel = button.textContent;
   const status = document.getElementById("rsvp-status");
   let request = null;
   let pending = false;
@@ -2842,7 +2868,7 @@ function setupCarousel(slides) {
     status.textContent = message;
     status.dataset.state = state;
   };
-  const finish = () => { clearTimeout(timeout); pending = false; button.disabled = false; button.textContent = "Confirm RSVP"; };
+  const finish = () => { clearTimeout(timeout); pending = false; button.disabled = false; button.textContent = submitLabel; };
   const pauseAutoScroll = () => {
     if (typeof smoothAutoScroll !== "undefined") smoothAutoScroll.stop();
   };
@@ -2853,7 +2879,7 @@ function setupCarousel(slides) {
     pauseAutoScroll();
     if (pending) return;
     if (!/^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec$/.test(RSVP_WEB_APP_URL)) {
-      show("RSVP is not connected yet. Please contact the wedding organizers.", "error");
+      show("The response form is not connected yet. Please contact the wedding organizers.", "error");
       return;
     }
     const phone = form.elements.mobile.value.trim();
@@ -2874,7 +2900,7 @@ function setupCarousel(slides) {
     pending = true;
     button.disabled = true;
     button.textContent = "Submitting…";
-    show("Sending your RSVP…", "pending");
+    show("Sending your response…", "pending");
     // A real form POST avoids cross-origin fetch restrictions. The backend sends
     // a confirmed result back from its hidden response frame.
     HTMLFormElement.prototype.submit.call(form);
@@ -2891,9 +2917,9 @@ function setupCarousel(slides) {
     if (data.ok === true) {
       form.reset();
       request = null;
-      show("Thank you! Your RSVP has been confirmed.", "success");
+      show("Thank you! Your attendance is confirmed.", "success");
     } else {
-      show(data.message || "Unable to save your RSVP. Please try again.", "error");
+      show(data.message || "Unable to save your response. Please try again.", "error");
     }
   });
 })();
