@@ -1880,6 +1880,12 @@ footer::before {
   .rsvp-form { grid-template-columns: minmax(0,1fr); gap: 13px; }
 }
 @media (max-width: 350px) { .rsvp-options { grid-template-columns: 1fr; } }
+
+  .rsvp-field:has(input:required) label::after {
+  content: " *";
+  color: red;
+  font-weight: bold;
+  }
 </style>
 
 </head>
